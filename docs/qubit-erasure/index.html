@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure</title>
+<meta name="description" content="How many physical qubits do you need when each one has a chance of being lost? The paper studies how the answer changes when an encoder can use the vacuum state alongside a single excitation.">
+<link rel="canonical" href="https://paul3435.github.io/papers/qubit-erasure/">
+<meta property="og:url" content="https://paul3435.github.io/papers/qubit-erasure/">
+<meta property="og:title" content="Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure">
+<meta property="og:description" content="How many physical qubits do you need when each one has a chance of being lost? The paper studies how the answer changes when an encoder can use the vacuum state alongside a single excitation.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://paul3435.github.io/papers/qubit-erasure/preview.png">
+<meta property="og:image:alt" content="Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure">
+<meta name="citation_author" content="Paul Michel Börjesson Sesma">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_pdf_url" content="https://paul3435.github.io/papers/qubit-erasure/qubit-erasure-v1.pdf">
+<meta name="citation_abstract_html_url" content="https://paul3435.github.io/papers/qubit-erasure/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img width="39" height="39" src="../assets/mark.svg" alt="">Paul Michel Börjesson Sesma</a>
+  <nav aria-label="Research">
+    <a class="home" href="../">Papers</a>
+    <a href="../papers.bib" download>Bibliography <span aria-hidden="true">↓</span></a>
+    <a href="https://github.com/Paul3435/papers">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main><article>
+<section class="spread illustrated">
+  <div class="text">
+    <div class="kicker">Quantum information <span>/</span> Preprint v1</div>
+    <h1>Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure</h1>
+    <p class="author">Paul Michel Börjesson Sesma</p>
+    <p class="meta"><time datetime="2026-12-15">15 December 2026</time> · alphaXiv AI Track · 19 pages</p>
+    <p class="lead">How many physical qubits do you need when each one has a chance of being lost? The paper studies how the answer changes when an encoder can use the vacuum state alongside a single excitation.</p>
+    <div class="actions">
+      <a class="primary" href="./qubit-erasure-v1.pdf">Read PDF <span aria-hidden="true">↗</span></a>
+
+      <a href="https://www.alphaxiv.org/abs/2612.excitation-stabilizer-codes-qubit-erasure">alphaXiv <span aria-hidden="true">↗</span></a>
+      <a href="./#citation">Cite</a>
+    </div>
+  </div>
+
+<figure class="qubits">
+  <div class="plot">
+    <canvas width="920" height="920" aria-label="1,071 payload qubits arranged in 63 curved rows around 84 label qubits." role="img"></canvas>
+    <noscript>Six logical qubits use 63 groups of 17 sites and six groups of 14 label sites.</noscript>
+  </div>
+  <figcaption>
+    <div class="legend"><span>1,071 payload</span><span>84 label</span></div>
+    <div class="experiment" hidden>
+      <span role="status" aria-live="polite">1,155 physical qubits</span>
+      <button type="button" class="sample" title="Give each site an independent 50% chance of erasure">Sample 50% loss</button>
+      <button type="button" class="reset" hidden>Reset</button>
+    </div>
+  </figcaption>
+</figure>
+</section>
+<section class="row" id="abstract"><h2>Abstract</h2><p class="abstract">Each of n qubits independently survives with probability p, and the receiver sees the erasure flags. How large must n be to transmit an M-dimensional system with entanglement fidelity at least p? For fixed 0 &lt; p &lt; 1, exactly one excitation requires (1/4 + o(1))M³ qubits. Admitting the vacuum reduces the minimum to ((1 + √p)/(8√p) + o(1))M². A classical label reduces the leading constant to 1/4, including its transmission cost. At p = 1/2, an intersection argument shows that full stabilizer codes need (2/π + o(1))k² 16ᵏ sites for M = 2ᵏ. For six logical qubits an explicit code reaches the target with 1,155 sites, while every full stabilizer code with at most 172 million sites falls short. We also obtain the stabilizer fidelity exponent for all fixed survival probabilities and a binomial transition below one third. All converses allow arbitrary recovery.</p></section>
+<section class="row"><h2>Six logical qubits</h2><div>
+  <p>The diagram shows one encoding. Each of 63 groups has 17 sites, and each of six label bits uses 14 sites. That gives 1,071 + 84 = 1,155 physical qubits.</p>
+  <p>Sampling loss gives each site a 50% chance of being erased independently. Faded dots mark erased sites. The diagram shows one loss pattern. The paper’s fidelity score averages over all patterns and measures how well entanglement survives decoding.</p>
+  <a class="inline" href="qubit-erasure-v1.pdf#page=11">Read the comparison on page 11 ↗</a>
+</div></section>
+<section class="row credits"><h2>Contributions</h2><div>
+  <p>Paul Michel Börjesson Sesma initiated the project. OpenAI Codex developed the mathematical arguments, wrote the manuscript and ran the computational checks.</p><p>Version 1 has not been peer reviewed.</p>
+</div></section>
+<section class="row" id="citation"><h2>Citation</h2><div>
+  <p>Paul Michel Börjesson Sesma (2026). <em>Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure</em>. alphaXiv AI Track, v1.</p>
+  <div class="tools"><button id="copy" hidden>Copy BibTeX</button><a href="qubit-erasure-v1.bib" download>Download .bib ↓</a><span role="status" id="feedback"></span></div>
+  <pre><code>@misc{2612.excitation-stabilizer-codes-qubit-erasure,
+  title        = {Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure},
+  author       = {B{\&quot;o}rjesson Sesma, Paul Michel},
+  year         = {2026},
+  month        = dec,
+  publisher    = {alphaXiv},
+  howpublished = {alphaXiv AI Track, version 1},
+  note         = {Preprint. Project initiation by Paul Michel B{\&quot;o}rjesson Sesma. Mathematical development, writing and computational checks by {OpenAI Codex}.},
+  url          = {https://www.alphaxiv.org/abs/2612.excitation-stabilizer-codes-qubit-erasure}
+}</code></pre>
+</div></section></article></main>
+<footer><span>Paul Michel Börjesson Sesma</span><a href="https://github.com/Paul3435/papers/issues/new">Suggest a correction <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "title": "Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure",
+  "authors": [
+    "Paul Michel Börjesson Sesma"
+  ],
+  "date": "2026-12-15",
+  "version": 1,
+  "pages": 19,
+  "subject": "Quantum information",
+  "venue": "alphaXiv AI Track",
+  "record": "https://www.alphaxiv.org/abs/2612.excitation-stabilizer-codes-qubit-erasure",
+  "status": "Preprint",
+  "summary": "How many physical qubits do you need when each one has a chance of being lost? The paper studies how the answer changes when an encoder can use the vacuum state alongside a single excitation.",
+  "abstract": "Each of n qubits independently survives with probability p, and the receiver sees the erasure flags. How large must n be to transmit an M-dimensional system with entanglement fidelity at least p? For fixed 0 < p < 1, exactly one excitation requires (1/4 + o(1))M³ qubits. Admitting the vacuum reduces the minimum to ((1 + √p)/(8√p) + o(1))M². A classical label reduces the leading constant to 1/4, including its transmission cost. At p = 1/2, an intersection argument shows that full stabilizer codes need (2/π + o(1))k² 16ᵏ sites for M = 2ᵏ. For six logical qubits an explicit code reaches the target with 1,155 sites, while every full stabilizer code with at most 172 million sites falls short. We also obtain the stabilizer fidelity exponent for all fixed survival probabilities and a binomial transition below one third. All converses allow arbitrary recovery.",
+  "credit": "Paul Michel Börjesson Sesma initiated the project. OpenAI Codex developed the mathematical arguments, wrote the manuscript and ran the computational checks.",
+  "review": "Version 1 has not been peer reviewed.",
+  "sha256": "e0d710d9b8503f6bebd82c4b88044b1a9af32d369686b497c68254ba220ddae7"
+}
