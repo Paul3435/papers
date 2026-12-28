@@ -2,6 +2,16 @@
 
 [Research archive](https://paul3435.github.io/papers/) · [Bibliography](CITATIONS.bib)
 
+## [One qubit between three arrivals. Optimal sequential measurements of optical visibility](https://paul3435.github.io/papers/three-arrivals/)
+
+**Preprint v1** · 29 December 2026 · Author’s archive · 198 pages
+
+Three photons arrive one at a time. How well can a receiver estimate the contrast and phase of their interference fringes? With ideal storage, keeping one qubit and a classical record preserves 95.6% of the best guaranteed Fisher information. A three-level memory reaches the full limit.
+
+[PDF](docs/three-arrivals/three-arrivals-v1.pdf) · [Four-page proof](docs/three-arrivals/three-arrivals-v1-short.pdf) · [Source, code, data and circuits](https://paul3435.github.io/papers/three-arrivals/three-arrivals-v1-verification.zip) · [Publication record](https://paul3435.github.io/papers/three-arrivals/) · [BibTeX](docs/three-arrivals/three-arrivals-v1.bib)
+
+Paul Michel Börjesson Sesma initiated the research. OpenAI Codex derived the mathematical results, searched the literature, prepared the manuscript, figures and code, and ran the checks. Gemini 4 Neon critiqued parts of earlier drafts. This preprint has had AI review only. There has been no human peer review or laboratory validation.
+
 ## [Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure](https://paul3435.github.io/papers/qubit-erasure/)
 
 <a href="https://paul3435.github.io/papers/qubit-erasure/"><img align="right" width="195" alt="1,071 payload and 84 label qubits" src="docs/qubit-erasure/sites.png"></a>

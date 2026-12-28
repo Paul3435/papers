@@ -1,0 +1,20 @@
+{
+  "title": "One qubit between three arrivals. Optimal sequential measurements of optical visibility",
+  "authors": [
+    "Paul Michel Börjesson Sesma"
+  ],
+  "date": "2026-12-29",
+  "version": 1,
+  "pages": 198,
+  "subject": "Quantum metrology",
+  "venue": "Author’s archive",
+  "record": "https://paul3435.github.io/papers/three-arrivals/",
+  "status": "Preprint",
+  "summary": "Three photons arrive one at a time. How well can a receiver estimate the contrast and phase of their interference fringes? With ideal storage, keeping one qubit and a classical record preserves 95.6% of the best guaranteed Fisher information. A three-level memory reaches the full limit.",
+  "abstract": "How much precision can a receiver recover from three photons arriving one at a time if it can store one qubit? For three independent path qubits with common visibility, we maximize the worst directional Fisher information over the open visibility disk. A partial measurement of the first pair leaves one qubit for the third arrival. It achieves 2.022707 per triple, compared with 1.856919 for biseparable effects and 2.116025 for unrestricted memory. With one qubit, attaining the optimum requires 15 final reports at zero visibility and 19 for the disk guarantee. Both counts are sharp.\n\nOne-triple minimax squared error is 0.354945 with one qubit and 0.360680 with biseparable effects. Maximizing information with one qubit raises its error above 0.36224. With measurements optimized for squared error, classical feedback and quantum resets between triples, the one-qubit saving is smallest at one triple (1.58984%) and tends to 8.20%. We give one policy that saves over 1% at every externally chosen count without knowing it in advance. For thermal light with ideal path-preserving photon counts and a mean of at most 0.01 photons per bin, the saving exceeds 1% from 250 expected photons even if only the competing receiver knows the brightness. We give storage lifetime bounds and a blinded test for genuine tripartite entanglement in the measurement effects.",
+  "credit": "Paul Michel Börjesson Sesma initiated the research. OpenAI Codex derived the mathematical results, searched the literature, prepared the manuscript, figures and code, and ran the checks.",
+  "review": "Gemini 4 Neon critiqued parts of earlier drafts. This preprint has had AI review only. There has been no human peer review or laboratory validation.",
+  "sha256": "bb6b23a957f36a3c34afa7728c585a3c20ce8ab5e29826f2f83a16037e276254",
+  "verification_sha256": "80a07584c69913d435d559b2c8b9f175103dd0e0302a663d8afa760df9c2b322",
+  "short_sha256": "b7eb7d5dea20625c8ac6cc98f06a2b0c9a1f95141d5d88e6a2d5279d4ac2a82e"
+}

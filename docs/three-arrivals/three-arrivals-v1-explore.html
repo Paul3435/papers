@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One qubit between three arrivals · Optical visibility</title>
+<style>
+:root{color-scheme:light dark;--txt:var(--foreground,light-dark(#142b40,#e6eef7));--sub:var(--muted-foreground,light-dark(#495f74,#adbfce));--line:var(--border,light-dark(#cfdbdf,#3f505f));--sea:var(--chart-2,light-dark(#006c72,#52d3c7));--hot:var(--chart-1,light-dark(#b44419,#ff946e));--wash:var(--secondary,light-dark(#eaf2f4,#283442));--r:var(--radius,8px);--font:var(--font-sans,system-ui,sans-serif)}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font:14px/1.45 var(--font);font-variant-numeric:tabular-nums}main{max-width:870px;margin:0 auto}
+[hidden]{display:none!important}input,button,select{font:inherit;color:inherit;accent-color:var(--sea);min-width:0}button,select{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:var(--r);padding:4px 10px;font-size:12px}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ring,var(--sea));outline-offset:3px}
+nav,.tabs,.group,.meter,.params,.leg,.upper{display:flex;align-items:center}nav,.meter,.params,.upper{justify-content:space-between}nav{gap:10px;border-bottom:1px solid var(--line)}.tabs{gap:22px}
+nav .tabs button{padding:9px 0 10px;line-height:1.2;font-size:14px;font-weight:600;color:var(--sub);border:0;border-bottom:3px solid transparent;border-radius:0}
+nav .tabs button[aria-pressed=true]{color:var(--txt);border-color:var(--sea)}
+h2{font-size:clamp(18px,3vw,22px);font-weight:620;letter-spacing:-.4px;margin:14px 0 2px}
+p{margin:0}.note,.sub,.hint,small{font-size:12px;color:var(--sub)}.sub{font-size:13px;margin:2px 0 12px}.note{line-height:1.5;margin:6px 0 0}.hint{line-height:1.4;margin:0 0 10px}strong{font-weight:650}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}.control{display:flex;flex-direction:column;gap:5px;font-size:13px}.meter>output{font-weight:630}
+input[type=range]{width:100%;margin:1px 0 0;cursor:pointer}
+.group{gap:7px;flex-wrap:wrap}.group button[aria-pressed=true]{border-color:var(--sea);background:var(--wash);font-weight:620}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-block:1px solid var(--line);padding:10px 0;margin:13px 0 12px;gap:8px}
+.stats strong{display:block;font-size:clamp(16px,3vw,22px);line-height:1.4;letter-spacing:-.3px}.stats span{display:block;font-size:12px;color:var(--sub)}.stats div+div{padding-left:15px;border-left:1px solid var(--line)}
+.upper{font-size:12px;color:var(--sub);gap:10px;margin-bottom:7px}.upper>span:last-child{text-align:right}
+.rows{display:grid;gap:2px}.row{display:grid;grid-template-columns:160px minmax(50px,1fr) 92px;align-items:center;width:100%;gap:16px;min-height:36px;font-size:13px;border:0;text-align:left;padding:4px 8px;border-radius:var(--r)}
+.row[aria-pressed=true]{background:var(--wash);font-weight:640}.row:hover{background:var(--wash)}.row span:last-child{text-align:right;font-size:14px}.rail{display:block;position:relative;height:9px;border-radius:5px;background:color-mix(in srgb,var(--sub) 13%,transparent)}
+.rail i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--sub);opacity:.74}.row[data-k="2"] .rail i{background:var(--hot)}.row[data-k="3"] .rail i{background:var(--sea);opacity:1}.row[data-k="4"] .rail i{background:var(--txt)}.row[data-k="3"] span:last-child,.hi{color:var(--sea)}.lo{color:var(--hot)}.row[aria-pressed=true] i{opacity:1}
+.read{margin:9px 0 0;line-height:1.52;font-size:13px;min-height:42px}
+.leg{gap:14px;margin:8px 0 2px;flex-wrap:wrap;justify-content:center}.leg span{font-size:12px}.leg i{display:inline-block;width:19px;border-top:3px solid currentColor;vertical-align:middle;margin-right:6px}.dash{border-top:2px dashed currentColor!important}
+svg{display:block;width:100%;overflow:visible}svg text{font:11.5px var(--font);fill:var(--sub)}#curves,#branch{height:225px;cursor:crosshair;touch-action:pan-y}svg .grid{stroke:var(--line);stroke-width:1}.chart{margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;font-weight:430;border-bottom:1px solid var(--line);padding:7px 1px}th{font-size:12px;color:var(--sub)}th:first-child,td:first-child{text-align:left}tr.chosen{font-weight:600;background:var(--wash)}.inline{display:inline-block;margin-left:4px}
+@media(max-width:570px){#exposure .upper{align-items:flex-start;flex-direction:column;gap:7px}}
+@media(max-width:520px){.tabs{gap:16px}nav .tabs button{font-size:13px}nav>button{padding:4px 6px}.row{grid-template-columns:119px minmax(44px,1fr) 70px;gap:7px;font-size:12px;padding:4px 5px}.row span:last-child{font-size:12px}.picks{gap:12px}.stats{gap:4px}.stats span,.upper{font-size:11px}.stats div+div{padding-left:6px}.stats strong{font-size:clamp(14px,4vw,18px)}.stats span{min-height:31px}.leg{gap:9px}.group{gap:6px}button{padding:5px 8px}.meter{font-size:12px}.leg span,th,td{font-size:11px}.note,.sub{font-size:12px}.read{font-size:12.5px}.rail{height:7px}.leg i{width:14px}}
+@media(max-width:345px){.tabs{gap:10px}nav .tabs button{font-size:12px}.picks{grid-template-columns:1fr}.row{grid-template-columns:1fr 80px}.row .rail{display:none}.stats{grid-template-columns:1fr}.stats div+div{border:0;padding:0}.stats>div{display:flex;align-items:center;justify-content:space-between}.stats span{min-height:0}}
+@media(max-width:450px){nav{gap:4px}nav .tabs{gap:9px}nav .tabs button{font-size:12px}nav>button{padding:4px 5px}}
+@media(max-width:350px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:80%}nav .tabs{gap:0 12px}nav .tabs button{padding:6px 0}}
+@media(max-width:565px){nav .tabs{gap:12px}nav .tabs button{font-size:12px}nav>button{padding:4px}}@media(max-width:462px){nav .tabs{display:grid;grid-template-columns:repeat(3,auto);gap:0 12px;width:auto}nav .tabs button{padding:6px 0}.leg{flex-wrap:wrap;row-gap:2px}}@media(max-width:350px){nav .tabs{grid-template-columns:repeat(2,auto)}}
+@media(max-width:680px){nav .tabs{gap:12px}nav .tabs button{font-size:12px}}
+@media(max-width:568px){nav .tabs{display:grid;grid-template-columns:repeat(3,auto);gap:0 12px}nav .tabs button{padding:6px 0}.leg{flex-wrap:wrap;row-gap:2px}}
+@media(max-width:374px){nav .tabs{grid-template-columns:repeat(2,auto)}}
+#weightButtons{display:flex;flex-wrap:wrap;margin-bottom:12px}
+.kept{border-top:1px solid var(--line);margin:9px 0 0;padding-top:10px;font-size:13px}
+.kept table{width:100%;border-collapse:collapse;font-size:13px}
+.kept td,.kept th{padding:3px 4px 3px 0;text-align:right;font-weight:450}
+.kept th{color:var(--sub);font-size:12px}
+.kept th:first-child{text-align:left}
+.kept td{font-weight:620}
+.kept caption{font-size:14px;font-weight:620;text-align:left;margin-bottom:3px}
+@media(max-width:325px){.kept td,.kept th{font-size:11px}}
+
+#msePlot{height:214px;cursor:crosshair;touch-action:pan-y}
+#accuracy .stats div{min-width:0}#accuracy .stats strong{font-size:clamp(16px,3.8vw,22px)}
+#accuracy .stats div:last-child strong{white-space:nowrap}#accuracy .picks{grid-template-columns:minmax(0,auto) minmax(160px,1fr);gap:12px 25px;align-items:center}
+#accuracy .read{padding:10px 12px;background:var(--wash);border-radius:var(--r);min-height:0}
+#accuracy .note{margin-top:9px}
+nav .tabs{gap:17px}
+@media(max-width:750px){nav .tabs{gap:13px}nav .tabs button{font-size:12px}}
+@media(max-width:620px){nav .tabs{display:grid;grid-template-columns:repeat(4,auto);gap:0 12px}nav .tabs button{padding:6px 0}}
+#sharpRows .rail{height:2px;background:var(--line)}
+#sharpRows .rail:before{content:"";position:absolute;left:12.3635%;height:34px;top:-16px;border-left:1px dashed var(--sea);opacity:.65}
+#sharpRows .rail i{width:11px;height:11px;top:-4.5px;transform:translateX(-50%);border-radius:50%;opacity:1}
+#sharpRows .row span:last-child{font-variant-numeric:tabular-nums}
+#sharpRows #errScale{color:var(--sub);min-height:20px;pointer-events:none}
+#errScale span{display:flex;justify-content:space-between;margin:0 -11px}
+@media(max-width:610px){#accuracy .picks{grid-template-columns:1fr}}
+@media(max-width:410px){#accuracy .group button{font-size:11.5px;padding:5px 6px}}
+@media(max-width:345px){#sharpRows #errScale{display:none}}
+@media(max-width:415px){nav .tabs{grid-template-columns:repeat(3,auto)}}
+@media(max-width:325px){nav .tabs{grid-template-columns:repeat(2,auto)}}
+
+#accuracy .picks{grid-template-columns: minmax(0,1fr)}
+#accuracy .picks:has(.control:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(146px,26%);gap:10px 18px}
+#feedbackBody{display:grid;grid-template-columns:1.28fr 1fr;gap:22px;align-items:start}
+.fbCap{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin:0 6px 6px}
+.fbRow{width:100%;display:grid;grid-template-columns:92px 1fr 81px;gap:10px;align-items:center;text-align:left;min-height:31px;border:0;padding:4px 7px;font-size:12.5px}
+.fbRow strong{font-weight:490;text-align:right}
+.fbRule{position:relative;background:var(--line);height:1px}
+.fbRule i{position:absolute;height:9px;width:9px;border-radius:50%;top:-4px;transform:translateX(-50%);background:var(--sub)}
+.fbRow[aria-pressed=true] .fbRule i{width:12px;height:12px;top:-5.5px;background:var(--sea)}
+.fbRow[aria-pressed=true],.fbRow:hover,#fbChoices button:hover,#fbChoices button.linked{background:var(--wash)}
+.fbRow[aria-pressed=true],.fbRow[aria-pressed=true] strong{font-weight:680;color:var(--sea)}
+.fbRight{text-align:center;border-left:1px solid var(--line);padding-left:20px;min-width:0}
+#fbChoices{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#fbChoices button{padding:3px 1px}
+#fbChoices button.linked{border-color:var(--sea);color:var(--sea)}
+#fbChoices button[aria-pressed=true]{border-color:var(--sea);background:var(--sea);color:var(--background,light-dark(#fff,#112937));font-weight:680}
+#fbDial{height:162px;margin:9px 0 4px}
+#fbMsg{color:var(--sea);font-weight:610}
+#fbWay{font-size:12px;line-height:1.4;margin:0 auto;max-width:275px;min-height:34px}
+@media(max-width:640px){.fbRight{padding-left:12px}#feedbackBody{gap:12px;grid-template-columns:1.14fr 1fr}.fbRow{grid-template-columns:83px 1fr 76px;gap:6px;padding:4px;font-size:12px}#accuracy .picks:has(.control:not([hidden])){grid-template-columns:1fr}}
+@media(max-width:520px){#feedbackBody{grid-template-columns:1fr;gap:16px}.fbRight{padding:12px 0 0;border:0;border-top:1px solid var(--line)}.fbRow{min-height:29px}#accuracy .stats strong{font-size:clamp(13px,3.8vw,19px)}}
+</style></head>
+<body><main>
+<nav aria-label="Figure views"><div class="tabs">
+<button aria-controls="exposure" id="view0">Exposure</button>
+<button aria-controls="storage" id="view4">Lifetime</button>
+<button aria-controls="accuracy" id="view6">Estimation</button>
+<button aria-controls="readouts" id="view1">Visibility</button>
+<button aria-controls="switch" id="view3">Two wires</button>
+<button aria-controls="weight" id="view5">Entanglement</button>
+<button aria-controls="bench" id="view2">Lab test</button>
+</div><button id="clear" title="Reset all values">Reset</button></nav>
+<section id="exposure">
+<h2>How much information survives the wait?</h2>
+<p class="sub" id="expSub">Compare receivers on the same thermal light. Each complete group contains three accepted photons.</p>
+<div class="picks">
+<label class="control"><span class="meter">Time bins <output id="binsText" for="bins"></output></span>
+<input id="bins" type="range" min="0.47712125472" max="9" value="6" step="any"></label>
+<label class="control"><span class="meter">Photons per bin <output id="fluxText" for="flux"></output></span>
+<input id="flux" type="range" min="-6" max="0.60205999133" value="-3" step="any"></label>
+</div>
+<div class="stats" aria-live="polite">
+<div><span>Expected accepted photons</span><strong id="nAccept"></strong></div>
+<div><span>Expected complete triples</span><strong id="nTriples"></strong></div>
+<div><span id="gainName">Qubit gain over pair + single</span><strong class="hi" id="nGain"></strong></div></div>
+<div class="upper"><span>Fisher information per direction</span>
+<div class="group"><button id="total">Fixed triples</button><button id="early">Reset timing</button><button id="single">Per triple</button></div></div>
+<div class="rows" id="rows" role="group" aria-label="Select a measurement class"></div>
+<p class="read" id="classInfo"></p>
+<p class="note" id="expNote"></p>
+</section>
+<section id="storage" hidden>
+<h2>How long must one qubit last?</h2>
+<p class="sub">One receiver uses the measured first wait. The other always performs the same measurement. Both use a single qubit.</p>
+<div class="picks">
+<label class="control"><span class="meter">Photons per bin <output id="epsText" for="epsilon"></output></span>
+<input id="epsilon" type="range" min="-6" max="0.60205999133" value="-3" step="any"></label>
+<label class="control"><span class="meter">Storage ratio R <output id="ratioText" for="ratio"></output></span>
+<input id="ratio" type="range" min="0" max="10" value="5" step=".001"></label></div>
+<div class="stats" aria-live="polite">
+<div><span>Fixed receiver</span><strong id="noiseQ"></strong></div>
+<div><span>Lifetime in bins</span><strong id="lifetime"></strong></div>
+<div><span>Uses first wait</span><strong class="hi" id="timedQ"></strong></div></div>
+<div class="leg"><span class="hi"><i></i>Uses first wait</span><span style="color:var(--sub)"><i></i>Fixed</span><span class="lo"><i></i>Upper bound</span><span><i class="dash"></i>Ideal biseparable effects</span></div>
+<div class="chart"><svg id="storageGraph" role="img"></svg></div>
+<p class="hint">Information per completed triple in a long exposure, normalized as in Section 6. The horizontal axis is R. Shaded interval from 2.013 to 4.2 between the necessary and sufficient bounds.</p>
+<p class="read" id="waitNote"></p>
+<p class="note">R = acceptance probability at zero visibility / [exp(1 / lifetime) − 1]. Only memory dephasing is included. The herald and control gates are ideal.</p>
+</section>
+<section id="readouts" hidden>
+<h2>What does a fifth bit buy?</h2>
+<p class="sub">One stored qubit, two measurements. Both reach the same optimum at zero visibility. Only the 19-report design guarantees it over the whole disk.</p>
+<div class="picks">
+<label class="control"><span class="meter">Visibility <output id="rText" for="rad"></output></span>
+<input id="rad" type="range" min="0" max=".98" value=".25" step=".01"></label>
+<label class="control"><span class="meter">Phase <output id="aText" for="angle"></output></span>
+<input id="angle" type="range" min="0" max="360" value="0" step="1"></label></div>
+<div class="stats" aria-live="polite"><div><span>15 reports · 4 bits</span><strong id="f15"></strong></div>
+<div><span>19 reports · 5 bits</span><strong id="f19"></strong></div>
+<div><span>Common target</span><strong id="target"></strong></div></div>
+<div class="leg"><span class="lo"><i></i>15 reports</span><span class="hi"><i></i>19 reports</span><span><i class="dash"></i>Target</span></div>
+<div class="chart"><svg id="curves" role="img" aria-label="Minimum Fisher eigenvalue by visibility phase"></svg></div>
+<p class="hint">Minimum Fisher eigenvalue per accepted triple. Select a point on the plot to change the phase.</p>
+<p class="read" id="readNote"></p>
+</section>
+<section id="switch" hidden>
+<h2>How costly is a wrong control bit?</h2>
+<p class="sub">A bit from the first measurement selects the next one. Two circuits use the same four CNOTs and agree with a perfect bit. Aligning the stored qubit’s basis across branches makes them behave differently under errors.</p>
+<label class="control"><span class="meter">Chance the bit flips <output id="hText" for="bit"></output></span>
+<input id="bit" type="range" min="0" max="1.6" value=".8" step=".001"></label>
+<div class="stats" aria-live="polite">
+<div><span>Original basis</span><strong id="unprotected" class="lo"></strong></div>
+<div><span>Aligned basis</span><strong id="protected" class="hi"></strong></div>
+<div><span>Biseparable effects</span><strong id="effectBound"></strong></div></div>
+<div class="leg"><span class="lo"><i></i>Original</span><span class="hi"><i></i>Aligned</span><span><i class="dash"></i>Limit</span></div>
+<div class="chart"><svg id="branch" role="img" aria-label="Half Fisher trace at zero by bit error probability"></svg></div>
+<p class="hint">Half the Fisher trace at zero. The shaded band marks the range in which the choice changes the conclusion. Other operations are ideal.</p>
+<p class="read" id="bitNote"></p>
+</section>
+<section id="weight" hidden>
+<h2>How much of the measurement must be entangled?</h2>
+<p class="sub">Remove as much biseparable mass as each outcome allows. The residual weight is the remaining probability for the maximally mixed input. Move the information target to see the smallest possible weight.</p>
+<div class="group" id="weightButtons"><button id="weightB">Biseparable limit</button><button id="weightTwo">Target of 2</button><button id="weightM">One-qubit limit</button><button id="weightAll">Full precision</button></div>
+<label class="control"><span class="meter">Target information per direction <output id="weightValue" for="goal"></output></span>
+<input id="goal" type="range" min="0" max="1" value=".63983" step="any"></label>
+<div class="stats" aria-live="polite">
+<div><span>Minimum at target</span><strong id="weightMinimum" class="hi"></strong></div>
+<div><span>At the one-qubit optimum</span><strong class="lo">75%</strong></div>
+<div><span>Least for full precision</span><strong>50%</strong></div></div>
+<div class="leg"><span class="hi"><i></i>Optimum at each budget</span><span class="lo"><i></i>Optimal one-qubit receiver</span></div>
+<div class="chart"><svg id="trade" role="img" aria-label="Information at each residual weight"></svg></div>
+<p class="hint">Horizontal axis · Residual weight at zero visibility. Vertical axis · Guaranteed Fisher information per direction. The curve allows unrestricted memory.</p>
+<p class="read" id="weightNote"></p>
+<div class="kept" aria-live="polite">
+<table>
+<caption>How often must both waits use quantum memory?</caption>
+<thead><tr><th scope="col">Memory cap</th><th scope="col">Necessary</th><th scope="col">Sufficient</th></tr></thead>
+<tbody><tr><th scope="row">One qubit</th><td id="need2"></td><td id="attain2"></td></tr>
+<tr><th scope="row">Any size</th><td id="need3"></td><td id="attain3"></td></tr></tbody></table>
+<p class="hint">The minimum lies between these percentages of trials at zero visibility. All quantum paths between arrivals count. These estimates concern the sequence of operations, while the chart concerns the final effects. See Appendix X.</p></div>
+</section>
+<section id="accuracy" hidden>
+<h2 id="riskTitle">How accurately can three photons reveal visibility?</h2>
+<p class="sub" id="riskSub">Compare worst-case mean squared error over the visibility disk. Lower is better.</p>
+<div class="picks">
+<div class="group" role="group" aria-label="Estimation protocol"><button id="sharp">One triple</button><button id="frames">Feedback</button><button id="solo">Tolerance</button><button id="many">Planned count</button><button id="unplanned">Unknown count</button></div>
+<label class="control" id="variationInput" hidden><span class="meter">Total variation allowance <output id="variationText" for="variation"></output></span>
+<input id="variation" type="range" min="0" max="300" step="1" value="0"></label>
+<label class="control" id="repeatInput" hidden><span class="meter">Triples <output id="repeatText" for="repeat"></output></span>
+<input id="repeat" type="range" min="0" max="4" step="any" value="2"></label>
+</div>
+<div class="stats" aria-live="polite">
+<div><span id="mMeasure">One-qubit minimum</span><strong id="mUpper" class="hi"></strong></div>
+<div><span id="mKind">Biseparable minimum</span><strong id="mLower" class="lo"></strong></div>
+<div><span id="mComparison">Error reduction</span><strong id="mGain"></strong></div>
+</div>
+<div id="feedbackBody" hidden>
+<div id="feedbackList" role="group" aria-label="Available feedback">
+<div class="fbCap"><span>Feedback</span><span>Worst-case error</span></div>
+<button class="fbRow" id="fbPlan0"><span>None</span><span class="fbRule"><i style="left:95.6489%"></i></span><strong>0.2320238</strong></button>
+<button class="fbRow" id="fbPlan1"><span>Early bit</span><span class="fbRule"><i style="left:42.5028%"></i></span><strong>0.2298714</strong></button>
+<button class="fbRow" id="fbPlan2"><span>Late bit</span><span class="fbRule"><i style="left:36.0802%"></i></span><strong>0.2296112</strong></button>
+<button class="fbRow" id="fbPlan3"><span>3 messages</span><span class="fbRule"><i style="left:19.8317%"></i></span><strong>0.2289532</strong></button>
+<button class="fbRow" id="fbPlan4"><span>4 messages</span><span class="fbRule"><i style="left:8.4041%"></i></span><strong>0.2284904</strong></button>
+<button class="fbRow" id="fbPlan5"><span>5 messages</span><span class="fbRule"><i style="left:4.3688%"></i></span><strong>0.2283269</strong></button>
+<button class="fbRow" id="fbPlan6"><span>6 messages</span><span class="fbRule"><i style="left:4.2750%"></i></span><strong>0.2283231</strong></button>
+<button class="fbRow" id="fbPlan7"><span>7 or more</span><span class="fbRule"><i style="left:4.1813%"></i></span><strong>0.2283193</strong></button>
+</div>
+<div class="fbRight">
+<div class="fbCap"><span>First triple’s report</span><span id="fbMsg"></span></div>
+<div id="fbChoices" role="group" aria-label="First triple report"><button id="fbPick0">0</button><button id="fbPick1">1</button><button id="fbPick2">2</button><button id="fbPick3">3</button><button id="fbPick4">4</button><button id="fbPick5">5</button><button id="fbPick6">6</button><button id="fbPick7">7</button></div>
+<svg id="fbDial" viewBox="0 0 250 158" role="img"></svg>
+<div id="fbWay" aria-live="polite"></div>
+</div></div>
+<div id="sharpRows" class="rows" role="group" aria-label="Select a measurement for comparison">
+<button class="row" id="errClass0" data-k="0"><span>Adaptive singles</span><span class="rail" aria-hidden="true"><i id="errPoint0"></i></span><span id="errVal0"></span></button>
+<button class="row" id="errClass1" data-k="1"><span>Fixed partitions</span><span class="rail" aria-hidden="true"><i id="errPoint1"></i></span><span id="errVal1"></span></button>
+<button class="row" id="errClass2" data-k="2"><span>Biseparable effects</span><span class="rail" aria-hidden="true"><i id="errPoint2"></i></span><span id="errVal2"></span></button>
+<button class="row" id="errClass3" data-k="3"><span>One stored qubit</span><span class="rail" aria-hidden="true"><i id="errPoint3"></i></span><span id="errVal3"></span></button>
+<button class="row" id="errClass4" data-k="4"><span>Unrestricted</span><span class="rail" aria-hidden="true"><i id="errPoint4"></i></span><span id="errVal4"></span></button>
+<div class="row" id="errScale" aria-hidden="true"><small>Squared error</small><span><small>0.35</small><small>0.37</small><small>0.39</small></span><small></small></div>
+</div>
+<div class="leg" id="mLegend"><span id="mSeries" class="hi"><i></i>One qubit</span><span id="mEffect" class="lo"><i></i>Biseparable effects</span><span id="mFree"><i class="dash"></i>Unrestricted</span></div>
+<div class="chart" id="mseLines"><svg id="msePlot" role="img"></svg></div>
+<p class="read" id="mExplanation"></p>
+<p class="note" id="mScope"></p>
+</section>
+<section id="bench" hidden>
+<h2>How many attempts would a test need?</h2>
+<p class="sub">Each program tests for a genuinely tripartite entangled effect at zero visibility. Select a circuit family and the assumed fault cap per two-qubit gate.</p>
+<div class="group" style="margin:0 0 10px"><button id="larger">With auxiliary</button><button id="smaller">Two wires</button></div>
+<div class="group" id="caps" role="group" aria-label="Fault cap in parts per million">
+<button id="cap0">0 ppm</button><button id="cap1">500 ppm</button><button id="cap2">800 ppm</button><button id="cap3">1,000 ppm</button></div>
+<div class="stats"><div><span id="titleA">Center · 7 CNOTs</span><strong id="attemptA"></strong></div>
+<div><span id="titleB">Disk · 10 CNOTs</span><strong id="attemptB"></strong></div>
+<div><span>False pass bound</span><strong>0.1%</strong></div></div>
+<div class="upper">Sufficient attempts to bound the miss probability below 1%</div>
+<table><thead><tr id="columns"><th>Per gate</th><th>Center</th><th>Miss bound</th><th>Disk</th><th>Miss bound</th></tr></thead><tbody id="power"></tbody></table>
+<p class="read" id="labNote"></p>
+<p class="note">Forecasts under the paper’s Pauli, readout, reset and loss model, with joint preparation error at most 0.001 in trace distance. A quoted gate infidelity cannot be substituted for a fault cap. No laboratory data were used.</p>
+</section>
+</main><script>
+"use strict";
+const OP={"law":[[1,1,0,-1,0,-1,-1,0,-1,0],[2.1808455139103375,6.1875532219257146,0,6.1875532219257146,0,-1.2975961129624023,2.1808455139103375,0,-1.6333829516249234,0],[1.5875364665374845,1.5498560825083756,0,-1.5498560825083756,0,-1.4888301198896305,-1.5875364665374845,0,-1.3291777218933585,0],[1.1158090097760889,0.8727254917306199,2.3536652603224284,-0.5087035934667226,2.1799785371830684,1.5830681401840694,-0.29665452368642664,-0.5171687075296577,1.481280336759141,0.3165521314950321],[1.1158090097760889,0.8727254917306199,-2.3536652603224284,-0.5087035934667226,-2.1799785371830684,1.5830681401840694,-0.29665452368642664,0.5171687075296577,1.481280336759141,-0.3165521314950321]],"disk":[[1,0,0.28687652658969937],[-1,0,0.1976919639532318],[-0.1730289301296508,0.9849167423382488,0.2577157547285344],[-0.1730289301296508,-0.9849167423382488,0.2577157547285344]],"center":[[1,0,0.3333333333333333],[-0.5,0.8660254037844386,0.3333333333333333],[-0.5,-0.8660254037844386,0.3333333333333333]]}, Q=[1.5,11/6,1.8569188219788158,2.0227067513391034,1.25+Math.sqrt(3)/2];
+const names=["Classical memory","Pair plus single","Biseparable effects","One stored qubit","One stored qutrit"];
+// The roots-of-unity expression loses digits for tiny expected counts.
+// There the upward binomial recurrence has no subtraction or underflow.
+function triples(T,p){
+  const n=T*p;
+  if(T<3 || p===0) return 0;
+  if(n<=30){
+    let h=Math.exp(T*Math.log1p(-p)),sum=0;
+    for(let i=1;i<=Math.min(T,180);i++){
+      h*=(T-i+1)*p/(i*(1-p));sum+=Math.floor(i/3)*h;
+    }
+    return sum;
+  }
+  if(n>=80)return (n-1)/3;
+  const phase=T*Math.atan2(Math.sqrt(3)*p,2-3*p);
+  const modulus=Math.exp(T*.5*Math.log1p(-3*p*(1-p)));
+  return (n-1+modulus*(Math.cos(phase)+Math.sin(phase)/Math.sqrt(3)))/3;
+}
+function exposure(T,e){
+  const d=1+e/2, p=e/d**3, n=triples(T,p), scale=n/(d*d);
+  return {accepted:T*p,n,scale,values:Q.map(q=>q*scale)};
+}
+// Appendices U and V. Coordinates 0 to 6 hold the values at n−3 through n+3,
+// extended by zero to negative n. The last coordinate stays one.
+function resetValues(T,e){
+ const d=1+e/2, p=e/d**3, q=Q[3], top=Q[4], a=.19761268937125168;
+ let m=Math.floor(Math.min(T/4,Math.cbrt(T*T)));
+ const limit=BigInt(T)**2n;
+ while(4*(m+1)<=T && BigInt(m+1)**3n<=limit)m++;
+ while(BigInt(m)**3n>limit)m--;
+ const empty=()=>Array.from({length:8},()=>Array(8).fill(0));
+ const dot=(r,v)=>r.reduce((z,x,j)=>z+x*v[j],0);
+ function square(A){
+   const B=empty();
+   for(let i=0;i<8;i++){
+     for(let k=0;k<8;k++)for(let j=0;j<8;j++)B[i][j]+=A[i][k]*A[k][j];
+     // Restore the unit row sum for the linear part after roundoff.
+     if(i!==7){
+       let s=0;for(let j=0;j<7;j++)s+=B[i][j];
+       for(let j=0;j<7;j++)B[i][j]/=s;
+     }
+   }
+   return B;
+ }
+ function power(A,n,v){
+   while(n){
+     if(n%2)v=A.map(row=>dot(row,v));
+     n=Math.floor(n/2);if(n)A=square(A);
+   }
+   return v;
+ }
+ function mass(n,j){
+   if(n<j)return 0;
+   let b=Math.exp((n-j)*Math.log1p(-p));
+   for(let k=1;k<=j;k++)b*=p*(n+1-k)/k;
+   return b;
+ }
+ function average(q3,c2,c3,c4,c0,adjust){
+   const A=empty();A[7][7]=1;
+   for(let j=0;j<6;j++)A[j][j+1]=1;
+   A[6]=[0,0,0,c4,c3,c2,0,c0];
+   const step=A.map((row,i)=>row.map((x,j)=>p*x+(i===j?1-p:0)));
+   let tail=power(step,T-m,[0,0,0,0,.5,4/3,q3,1]);
+   const full=power(step,m,tail);
+   const at=v=>(3*v[0]+v[1])/4;
+   if(!adjust||m<3)return [full[3],0];
+   let picked=at(full);
+   for(let j=0;j<3;j++){
+     picked-=mass(m,j)*at(tail);
+     tail=A.map(row=>dot(row,tail));
+   }
+   return [full[3],picked];
+ }
+ const [w,early]=average(q,.25,.75,0,q-.125,true);
+ const [,long]=average(2.0146864933787967,.25,a,.75-a,2.3054653930371574,true);
+ const [z]=average(top,.25,.75,0,top-.125,false);
+ const [four]=average(top,.25,.5,.25,top+1/12,false);
+ return [triples(T,p)*q,w,w+.00806231466147*p*mass(T-1,3)+(long-early),z,four].map(x=>x/d**2);
+}
+function evaluate(disk,r,angle){
+  const x=r*Math.cos(angle),y=r*Math.sin(angle);
+  const rows=[];
+  let f=0,h=0,g=0;
+  function collect(i,c,s,w){
+    const u=c*x+s*y,v=c*y-s*x;
+    const [a,b,d,e,k,m,l,z,t,n]=OP.law[i];
+    const p=w*(a+b*u+d*v+e*u*u+k*u*v+m*v*v+l*u**3+z*u*u*v+t*u*v*v+n*v**3);
+    const U=w*(b+2*e*u+k*v+3*l*u*u+2*z*u*v+t*v*v);
+    const V=w*(d+k*u+2*m*v+z*u*u+2*t*u*v+3*n*v*v);
+    const X=c*U-s*V,Y=s*U+c*V;
+    f+=X*X/p; h+=X*Y/p;g+=Y*Y/p;
+    rows.push({i,p,X,Y,sx:(c*b-s*d)/a,sy:(s*b+c*d)/a});
+  }
+  for(const [c,s,w] of (disk?OP.disk:OP.center))for(let j=1;j<=4;j++)collect(j,c,s,w/8);
+  for(const [c,s,w] of OP.center)collect(0,c,s,w/4);
+  const gap=Math.hypot(f-g,2*h);
+  return {rows,lo:(f+g-gap)/2,hi:(f+g+gap)/2,f,h,g};
+}
+const budgets=[[14000,30000,50000,85000],[16000,58000,260000,3000000],[1400000,2500000,5000000,14000000]];
+const misses=[[.00519,.00602,.00486,.00744],[.00428,.00441,.00298,.00540],[.00769,.00610,.00345,.00441]];
+
+const caps=[[0,500,800,1000],[0,50,100,150]];
+// Appendix P. y=1+n_z, ranging from the aligned basis (0) to the original (2).
+function branchQ(h,y){
+ const c=7/Math.sqrt(85),s=6/Math.sqrt(85),e=12/13,f=5/13,
+       A=c*s+e*f,B=c*s-e*f,C=(c*e-s*f)/2,D=(c*e+s*f)/2,
+       mu=Math.sqrt(15)/4,nu=Math.sqrt(10)/2,t=1-h*y,K=nu**2+mu**2*(A**2+B**2/2);
+ return (2*mu**2*(1-2*h)**2+1+(B+A*(1-h)*nu)**2+(A+B*(1-h)*nu)**2/2
+        +2*(D+C*mu*t)**2+(mu*t)**2+h*h*K*y*(2-y))/4;
+}
+function bitLimit(y){
+ let a=0,b=.016;
+ for(let j=0;j<52;j++){
+  const m=(a+b)/2;
+  if(branchQ(m,y)>Q[2])a=m;else b=m;
+ }
+ return (a+b)/2;
+}
+
+// Appendix S. Coefficients from checks/three_storage.py, collected by
+// the three distinct denominators. Index d before e in the numerator.
+const gapTerms=[[0.45389700927355847,[[0.3666058501281517,0.5651838974838637,0.21783650859262946],[0.11427539996925955,0.17470625177014842,0.06675662195152275],[0.02927234350252028,0.04404054706537381,0.01656486596000089]]],[0.058357644358322934,[[0.12574275084669187,-0.09692977207686924,0.02253036883569781],[0.05137937623948419,-0.03406984232832039,-0.00377577252591342],[0.02927234350252028,0.00566230340909362,0.00027382228462399]]],[-0.2561273268159407,[[0.6665548382851889,-0.35361225665870555,0.06697739567529874],[0.1875086463149889,-0.1024224531923984,0.02109818560542115],[0.07816523010572123,-0.04970285047446742,0.01054909280271057]]]];
+function fade(p,r){
+ const moments=new Float64Array(64);moments[0]=1;
+ if(r>0)for(let k=1;k<moments.length;k++)
+    moments[k]=p===0?1/(1+k/r):p/(p+Math.expm1(k*Math.log1p(p/r)));
+ let q=1/8;
+ for(const [b,t] of gapTerms){
+   const coeff=[0,1,2].map(j=>t[0][j]+t[1][j]*moments[1]+t[2][j]*moments[2]);
+   let term=0;
+   for(let k=61;k>=0;k--)
+      term=coeff[0]*moments[k]+coeff[1]*moments[k+1]+coeff[2]*moments[k+2]-b*term;
+   q+=term;
+ }
+ return q;
+}
+function memoryBound(r){
+ // Piecewise interpolation from Appendix S integrated against Beta(r,1).
+ if(r===0)return 1.5;
+ if(r===Infinity)return Q[3];
+ const a=2/5,mean=r/(r+1);
+ const rows=[0,a,1].map(d=>{
+  const c=d===1?3/20:a,b=Math.min(d*d/2,1/3),m=(1+d*d)/2-b;
+  const h=1/3+d*(2.023-11/6),g=b+m*c*c,slope=(h-g)/(1-c);
+  return g+slope*(mean-c)+c**r*(c*slope/(r+1)-2*m*c*c/(r+2));
+ });
+ const left=(rows[1]-rows[0])/a,right=(rows[2]-rows[1])/(1-a);
+ const bound=1.5+rows[1]+right*(mean-a)+(right-left)*a**(r+1)/(r+1);
+ return Math.min(bound,Q[3]);
+}
+function crossing(fn){
+ let a=0,b=10;
+ for(let j=0;j<52;j++){const v=(a+b)/2;if(fn(v)>Q[2])b=v;else a=v}
+ return (a+b)/2;
+}
+function life(p,r){return r===0?0:1/Math.log1p(p/r)}
+// Four causal settings. Sum the first three moments over each decision
+// interval. The second gap is independent in the long-exposure limit.
+const choiceLaws=[[0.124575,[[0.42730930571012754,[[0.28144420078279825,0.42365617842701647,0.15943174261556328],[0,0,0],[0,0,0]]],[0.018269874800350354,[[0.12867773916956712,-0.09158995685163415,0.016297924276222005],[0,0,0],[0,0,0]]],[-0.22278959025523895,[[0.39002414502860855,-0.23041776527576854,0.04305558682157],[0.13287761263976083,-0.021976538929688316,0],[0.019584070391937207,0,0]]],[0.4548506902410501,[[0.09229882399074726,0.1476619886969758,0.05905834430818862],[0.09694882947214797,0.1465618156341483,0.055202948534400914],[0.02545827544065421,0.036244000849834174,0.012899809343576492]]],[0.04877271694604262,[[0.023581349579397684,-0.03798007944810347,0.015292662004219096],[0.04900369344670508,-0.035722264844341656,-0.0030121131181456507],[0.02545827544065421,0.0038863706978311506,0.0001483199169968252]]],[-0.2518117035935464,[[0.28150937090861883,-0.10265603758642779,0.012857367559102589],[0.06863497417619692,-0.06513562096013677,0.01500969760451916],[0.05091655088130842,-0.04013037154766533,0.007907285021661126]]]]],[0.1211875,[[0.3698980242889591,[[0.3423999264904076,0.49297588497213946,0.1774425199612831],[0,0,0],[0,0,0]]],[-0.009505038126876982,[[0.15163151318515172,-0.10340760354862462,0.01763012886808781],[0,0,0],[0,0,0]]],[-0.18019649308104108,[[0.4850896815911424,-0.24660762543335038,0.047048927640931874],[0.16835142466761116,-0.02172417693474786,-5.937521360297162e-68],[0.02167200216134559,1.184652396407347e-67,1.6189006559059473e-133]]],[0.45167384894397006,[[0.061669843828853356,0.09723140609890407,0.03832483489907429],[0.06232533478764989,0.09478200778829192,0.03598656395918914],[0.015746948245777916,0.023067388785185106,0.0084477388421841]]],[0.07429966607835622,[[0.016096945069462125,-0.026013429037076007,0.010509734725236296],[0.03184196984634902,-0.021892580736244505,-0.003099973832823171],[0.015746948245777916,0.0037945506210865024,0.00022859372799184324]]],[-0.2629867575111631,[[0.18073182207083496,-0.06962631148473016,0.008380658303097626],[0.050425045348455176,-0.044907769112308045,0.00998066341343463],[0.03149389649155583,-0.026861939406271608,0.005727806567692201]]]]],[0.1088,[[0.23219076565167632,[[0.4366465533032153,0.55595825446241,0.1769678349494794],[0,0,0],[0,0,0]]],[-0.026427560169891458,[[0.18440354774176662,-0.1073187540606389,0.015614280628234459],[0,0,0],[0,0,0]]],[-0.10288160274089243,[[0.6560001270387602,-0.22747307081450208,0.04654408707587124],[0.2368202238444161,-0.017327427830045043,0],[0.026622474716926095,0,0]]]]],[0.0784875,[[0.1626236624519928,[[0.4469938817375518,0.5305109575812599,0.15740812548695648],[0,0,0],[0,0,0]]],[-0.017693634792074062,[[0.1729827020155065,-0.08071654429677173,0.009415913335988766],[0,0,0],[0,0,0]]],[-0.07246501382995937,[[0.700605539472777,-0.19799126442459494,0.04649233698879938],[0.1452598327165074,-0.00747189800455102,0],[0.008839867500208248,0,0]]]]]];
+const cuts=[0.8396058325278576,0.6909351075631583,0.52318891904664];
+function timed(p,r){
+ const moments=new Float64Array(64);moments[0]=1;
+ const alpha=r>0?Math.log1p(p/r):Infinity;
+ if(r>0)for(let k=1;k<moments.length;k++)
+  moments[k]=p===0?1/(1+k/r):p/(p+Math.expm1(k*alpha));
+ let q=0,tail=[1,1,1];
+ for(let i=0;i<4;i++){
+    const [constant,law]=choiceLaws[i];
+    let next;
+    if(i===3) next=[0,0,0];
+    else if(r===0) next=[1,1,1];
+    else if(p===0) next=[0,1,2].map(j=>Math.pow(cuts[i],r+j));
+    else {
+     const n=Math.floor(-Math.log(cuts[i])/alpha);
+     next=[0,1,2].map(j=>Math.exp((Math.log1p(-p)-j*alpha)*n));
+    }
+    const a=tail.map((v,j)=>(v-next[j])*moments[j]);
+    tail=next;
+    if(a[0]===0)continue;
+    q+=a[0]*constant;
+    for(const [b,t] of law){
+        const c=[0,1,2].map(j=>t[0][j]*a[0]+t[1][j]*a[1]+t[2][j]*a[2]);
+        let z=0;
+        for(let k=61;k>=0;k--)z=c[0]*moments[k]+c[1]*moments[k+1]+c[2]*moments[k+2]-b*z;
+        q+=z;
+    }
+ }
+ return q;
+}
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const press=(id,on)=>$(id).setAttribute("aria-pressed",String(on));
+let selected=3, view=0, per=false, early=false, cap=1;
+function fmt(z,n=2){
+ if(z===0)return "0";
+ if(z<.001)return z.toExponential(2).replace("e-","e−");
+ if(z<1)return z.toPrecision(4);
+ if(z>9999999)return (z/1e6).toFixed(2)+"M";
+ const count=z>=10000?0:n;
+ return z.toLocaleString("en-US",{minimumFractionDigits:count,maximumFractionDigits:count});
+}
+const notes=[
+"The first outcome can steer the next measurement, but no quantum state crosses a gap. Six final reports attain the disk guarantee. If every local measurement is projective, seven are necessary.",
+"The receiver finishes one pair measurement and measures the remaining signal individually. Even a mixture of measurements separable across fixed partitions has this ceiling. That class needs six reports at zero and eight to maintain the guarantee across the disk.",
+"Each effect may use its own mixture of bipartitions. This extra freedom beats a random choice of which pair to measure. The optimum takes eight reports at zero and eleven for a disk guarantee.",
+"A measurement after the second arrival returns both a classical label and a qubit for the third. It retains 95.6% of the unrestricted information. Select Visibility to compare two readouts.",
+"A three-level register reaches the unrestricted limit. At the second arrival it can hold the entire triplet sector while a classical flag records the singlet."
+];
+const causalNames=["Qubit · fixed triples","Qubit · up to 3","Qubit · up to 4","Qutrit · up to 3","Qutrit · up to 4"];
+const causalNotes=[
+"Fixed triples discard any incomplete group. With only a few expected photons this can cost more information than the choice of measurement.",
+"After a singlet the third photon starts a new group. At the end the receiver also reads out a lone photon or a pair. This is optimal with one qubit and at most three photons per group.",
+"The receiver keeps two possible outcomes in a qubit for the fourth photon. If three photons arrive early, it changes how it measures later groups. The gain holds from four time bins onward.",
+"A three-level register preserves the whole triplet. Start afresh on a singlet and always finish the last group. This is optimal under the three-photon limit.",
+"After the third arrival the lower spin carries one intact copy of the signal. Pairing it with the next photon increases the information without enlarging the register."
+];
+function drawExposure(){
+ const T=Math.max(3,Math.round(10**Number($("bins").value)));
+ const e=Math.min(4,10**Number($("flux").value));
+ const data=exposure(T,e);
+ $("binsText").textContent=T.toLocaleString("en-US");
+ $("fluxText").textContent=String(+e.toPrecision(4));
+ for(const [id,value] of [["bins",$("binsText").textContent+" time bins"],["flux",$("fluxText").textContent+" photons per bin"]])$(id).setAttribute("aria-valuetext",value);
+ $("nAccept").textContent=fmt(data.accepted);
+ $("nTriples").textContent=fmt(data.n);
+ const values=early?resetValues(T,e):per?Q:data.values;
+ $("expSub").textContent=early?"Compare group sizes with one qubit or one qutrit stored between arrivals.":"Compare receivers on the same thermal light. Each complete group contains three accepted photons.";
+ $("gainName").textContent=early?"Qubit gain from fourth":"Qubit gain over pair + single";
+ const delta=early?100*(values[2]/values[1]-1):100*(Q[3]/Q[1]-1);
+ $("nGain").textContent=early&&T===3?"0%":delta<.001?"<0.001%":"+"+delta.toFixed(early&&delta<1?3:1)+"%";
+ press("total",!per&&!early);press("single",per);press("early",early);
+ for(let j=0;j<5;j++){
+  const num=per?values[j].toFixed(5):fmt(values[j],2);
+  $("class"+j).setAttribute("data-k",String(early?[0,1,3,2,4][j]:j));
+  $("label"+j).textContent=(early?causalNames:names)[j];
+  $("ink"+j).style.width=(100*values[j]/values[4])+"%";
+  $("val"+j).textContent=num+(!per&&!early&&j===2&&T<17?"*":"");
+  press("class"+j,j===selected);
+ }
+ $("classInfo").textContent=(early?causalNotes:notes)[selected];
+ $("expNote").textContent=early?"Rows marked “up to 4” show achievable values. The others are optimal in their classes. Counts refer to zero visibility. The model assumes ideal heralding and storage with unknown brightness.":(!per&&T<17?"* Upper bound for this exposure. Below 17 bins this class can fall short. ":"")+(per?"The per-triple values refer to the conditional visibility of the accepted qubits. ":T<17?"The other bars give worst-direction guarantees with unknown brightness. ":"The bars show worst-direction guarantees over the visibility disk with unknown brightness. ")+"Counts are expectations at zero visibility. Assumes noiseless storage, a joint count that preserves the path, and a reset after each triple.";
+}
+function drawReadouts(){
+ const r=Number($("rad").value),a=Number($("angle").value);
+ $("rText").textContent=r.toFixed(2);
+ $("aText").textContent=a+"°";
+ const tau=Math.PI/180, wave=(d,i)=>evaluate(d,r,i*tau).lo;
+ const lines=[false,true].map(d=>Array.from({length:361},(_,i)=>wave(d,i)));
+ const q=Q[3], values=lines.map(L=>L[a]);
+ for(let j=0;j<2;j++){
+  const el=$(j?"f19":"f15");el.textContent=values[j].toFixed(5);el.className=j?"hi":"lo";
+ }
+ $("target").textContent=q.toFixed(5);
+ const g=$("curves"),w=Math.max(210,g.clientWidth),h=225,L=53,X=w-18-L,Y=h-39;
+ g.setAttribute("viewBox","0 0 "+w+" "+h);
+ const low=Math.min(q,...lines.flat()),high=Math.max(q,...lines.flat()),span=Math.max(.005,high-low),lower=low-.11*span,upper=high+.13*span;
+ const x=i=>L+i*X/360,y=p=>12+Y*(upper-p)/(upper-lower);
+ let svg="";
+ for(let i=0;i<5;i++){
+  const v=lower+i*(upper-lower)/4;
+  svg+='<line class="grid" x1="'+L+'" y1="'+y(v)+'" x2="'+x(360)+'" y2="'+y(v)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(span<.06?4:3)+'</text>';
+ }
+ for(let i=0;i<=360;i+=w<280?120:90)svg+='<text x="'+x(i)+'" y="'+(h-5)+'" text-anchor="middle">'+i+'°</text>';
+ svg+='<path d="M'+L+' '+y(q)+'H'+x(360)+'" fill="none" stroke="var(--txt)" stroke-width="1.6" stroke-dasharray="5 4"/>';
+ svg+='<path d="M'+x(a)+' 10V'+(12+Y)+'" stroke="var(--sub)" stroke-opacity=".62"/>';
+ for(let j=0;j<2;j++){
+  const col=j?"var(--sea)":"var(--hot)";
+  svg+='<path d="'+lines[j].map((p,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(p).toFixed(2)).join('')+'" stroke="'+col+'" fill="none" stroke-width="2.35" stroke-linejoin="round"/>';
+  svg+='<circle cx="'+x(a)+'" cy="'+y(values[j])+'" r="'+(j?4.1:5.2)+'" fill="'+col+'"/>';
+ }
+ g.innerHTML=svg;
+ g.setAttribute("aria-label","Minimum Fisher information by phase. At "+a+" degrees, "+values.map(v=>v.toFixed(5)).join(" versus ")+".");
+ $("readNote").textContent=r===0?"At zero the receivers tie. Try a visibility of 0.25 and phase 0° to see why three frames can fail.":values[0]<q-1e-10?"The 15-report receiver falls below the target at this phase. A fourth measurement frame cancels the first-order loss away from zero.":"Both receivers clear the target here. Only the 19-report receiver does so at every visibility and phase. The curves are numerical evaluations of the ideal probabilities.";
+ g.onclick=e=>{$("angle").value=Math.max(0,Math.min(360,Math.round(360*(e.clientX-g.getBoundingClientRect().left-L)/X)));drawReadouts()};
+}
+function drawWires(){
+ const h=Number($("bit").value)/100,a=bitLimit(2),b=bitLimit(0),bound=Q[2];
+ $("hText").textContent=(100*h).toFixed(3)+"%";
+ const vals=[branchQ(h,2),branchQ(h,0)];
+ $("unprotected").textContent=vals[0].toFixed(5);
+ $("protected").textContent=vals[1].toFixed(5);
+ $("effectBound").textContent=bound.toFixed(5);
+ const g=$("branch"),w=Math.max(210,g.clientWidth),L=42,R=18,H=180,W=w-L-R;
+ g.setAttribute("viewBox","0 0 "+w+" 225");
+ const x=t=>L+W*t/.016,y=t=>12+H*(1.89-t)/.074;
+ let svg='<rect x="'+x(a)+'" width="'+(x(b)-x(a))+'" y="12" height="'+H+'" fill="var(--sea)" opacity=".10"/>';
+ for(const v of [1.82,1.84,1.86,1.88]){
+  svg+='<path d="M'+L+' '+y(v)+'H'+x(.016)+'" class="grid"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v.toFixed(2)+'</text>';
+ }
+ for(let j=0;j<=8;j+=w<440?2:1){
+  const px=x(j*.002);
+  svg+='<text x="'+px+'" y="215" text-anchor="middle">'+(j/5).toFixed(1)+'%</text>';
+ }
+ svg+='<path d="M'+L+' '+y(bound)+'H'+x(.016)+'" fill="none" stroke="var(--txt)" stroke-width="1.6" stroke-dasharray="5 4"/>';
+ svg+='<path d="M'+x(h)+' 12V'+(12+H)+'" stroke="var(--sub)" stroke-opacity=".7"/>';
+ for(const j of [0,1]){
+  const col=j?"var(--sea)":"var(--hot)",path=[];
+  for(let i=0;i<=200;i++){
+    const t=.016*i/200;
+    path.push((i?'L':'M')+x(t).toFixed(3)+' '+y(branchQ(t,2-2*j)).toFixed(3));
+  }
+  svg+='<path d="'+path.join("")+'" stroke="'+col+'" fill="none" stroke-width="2.35" stroke-linejoin="round"/>';
+  svg+='<circle cx="'+x(h)+'" cy="'+y(vals[j])+'" r="'+(j?4.1:5.2)+'" fill="'+col+'"/>';
+ }
+ g.innerHTML=svg;
+ g.setAttribute("aria-label","At "+$("hText").textContent+" error, original and aligned circuits have half traces of "+vals.map(v=>v.toFixed(5)).join(" and ")+". The biseparable-effects limit is "+bound.toFixed(5)+".");
+ g.onclick=e=>{$("bit").value=Math.max(0,Math.min(1.6,1.6*(e.clientX-g.getBoundingClientRect().left-L)/W)).toFixed(3);drawWires()};
+ const txt=h<a?"Both circuits exceed the limit.":h<b?"Only the aligned circuit exceeds the limit.":"Neither circuit exceeds the limit. The witness is inconclusive.";
+ $("bitNote").textContent=txt+" The error threshold rises from "+(100*a).toFixed(3)+"% to "+(100*b).toFixed(3)+"% with a change of basis inside the first unitary.";
+}
+let small=false;
+function drawLab(){
+ press("larger",!small);press("smaller",small);
+ const cnt=v=>v.toLocaleString("en-US");
+ const levels=caps[Number(small)];
+ const columns=small?["Per gate","Two wires","Miss bound"]:["Per gate","Center","Miss bound","Disk","Miss bound"];
+ $("columns").innerHTML=columns.map(title=>"<th>"+title+"</th>").join("");
+ let txt="";
+ for(let j=0;j<4;j++){
+  const label=cnt(levels[j])+" ppm";
+  press("cap"+j,j===cap);$("cap"+j).textContent=label;
+  txt+='<tr'+(j===cap?' class="chosen"':'')+'><td>'+label+'</td>';
+  for(const k of (small?[2]:[0,1]))txt+='<td>'+cnt(budgets[k][j])+'</td><td>&lt;'+(100*misses[k][j]).toFixed(3)+'%</td>';
+  txt+='</tr>';
+ }
+ $("power").innerHTML=txt;
+ $("titleA").textContent=small?"Aligned · 4 CNOTs":"Center · 7 CNOTs";
+ $("titleB").textContent=small?"Miss bound":"Disk · 10 CNOTs";
+ $("attemptA").textContent=cnt(budgets[small?2:0][cap]);
+ $("attemptB").textContent=small?"<"+(100*misses[2][cap]).toFixed(3)+"%":cnt(budgets[1][cap]);
+ $("labNote").textContent=small?"The four-gate circuit clears the limit by a smaller margin. This test needs a separate, independent side state and a bound on the three-qubit source before any allowed local noise. The fault caps here are lower.":"The stated disk budget is "+(budgets[1][cap]/budgets[0][cap]).toFixed(2)+" times the center budget. Both tests concern half the Fisher trace at zero. Neither certifies the memory size or performance away from zero.";
+}
+function drawWait(){
+ const e=Math.min(4,10**Number($("epsilon").value)), p=e/(1+e/2)**3;
+ const r=Number($("ratio").value), a=crossing(memoryBound),b=crossing(t=>fade(p,t)),q=fade(p,r),o=timed(p,r);
+ $("epsText").textContent=String(+e.toPrecision(4));
+ $("ratioText").textContent=r.toFixed(3);
+ $("epsilon").setAttribute("aria-valuetext",$("epsText").textContent+" photons per bin");
+ $("ratio").setAttribute("aria-valuetext",r.toFixed(3));
+ $("timedQ").textContent=o.toFixed(5);
+ $("lifetime").textContent=fmt(life(p,r));
+ $("noiseQ").textContent=q.toFixed(5);
+ const g=$("storageGraph"),w=Math.max(210,g.clientWidth),L=39,W=w-L-14;
+ const x=t=>L+W*t/10,y=t=>11+178*(2.05-t)/.83;
+ g.setAttribute("viewBox","0 0 "+w+" 218");
+ let s='<rect x="'+x(a)+'" width="'+(x(4.2)-x(a))+'" y="11" height="178" fill="var(--sea)" opacity=".10"/>';
+ for(const k of [1.3,1.5,1.7,1.9,2]){
+  s+='<path d="M'+L+' '+y(k)+'H'+x(10)+'" class="grid"/><text x="'+(L-8)+'" y="'+(y(k)+4)+'" text-anchor="end">'+k.toFixed(1)+'</text>';
+ }
+ for(let j=0;j<=10;j+=w<490?2:1)
+  s+='<text x="'+x(j)+'" y="207" text-anchor="middle">'+j+'</text>';
+ s+='<path d="M'+L+' '+y(Q[2])+'H'+x(10)+'" fill="none" stroke="var(--txt)" stroke-width="1.4" stroke-dasharray="5 4"/>';
+ s+='<path d="M'+x(r)+' 11V189" stroke="var(--sub)" stroke-opacity=".7"/>';
+ for(const [fn,color,t] of [[memoryBound,"var(--hot)",a],[t=>fade(p,t),"var(--sub)",b],[t=>timed(p,t),"var(--sea)",4.2]]){
+  const pt=[];
+  for(let j=0;j<=160;j++)pt.push((j?'L':'M')+x(j/16).toFixed(2)+' '+y(fn(j/16)).toFixed(3));
+  s+='<path d="'+pt.join("")+'" stroke="'+color+'" fill="none" stroke-width="2.35" stroke-linejoin="round"/>';
+  s+='<circle cx="'+x(t)+'" cy="'+y(fn(t))+'" r="3.1" fill="'+color+'"/>';
+  s+='<circle cx="'+x(r)+'" cy="'+y(fn(r))+'" r="4.3" fill="'+color+'"/>';
+ }
+ g.innerHTML=s;
+ g.onclick=ev=>{$("ratio").value=Math.max(0,Math.min(10,10*(ev.clientX-g.getBoundingClientRect().left-L)/W)).toFixed(3);drawWait()};
+ g.setAttribute("aria-label","Storage ratio "+r.toFixed(3)+". Fixed receiver "+q.toFixed(5)+", receiver using the wait "+o.toFixed(5)+", upper bound "+memoryBound(r).toFixed(5)+". Ideal benchmark "+Q[2].toFixed(5)+".");
+ const state=r<=a?"No one-qubit protocol can beat the benchmark at this ratio.":o>Q[2]&&q>Q[2]?"Both receivers beat the benchmark.":o>Q[2]?"Of the two designs, only the one using the first wait beats the benchmark here.":q>Q[2]?"Only the fixed receiver beats the benchmark here.":"The upper bound leaves open an advantage. Neither design achieves it here.";
+ $("waitNote").textContent=state+" At this brightness the fixed receiver crosses at "+fmt(life(p,b))+" bins. Using the first wait suffices from "+fmt(life(p,4.2))+" bins (R ≥ 4.2).";
+}
+// Appendix W. Parametrize the curved part by decreasing lambda.
+function weightArc(t){
+ const end=1+Math.sqrt(3), start=2*Q[2]-0.5;
+ const l=start+t*(end-start);
+ function solve(lo,hi,positive){
+    for(let i=0;i<52;i++){
+       const z=(lo+hi)/2;
+       if(positive(z))lo=z;else hi=z;
+    }
+    return (lo+hi)/2;
+ }
+ const alpha=(p,j)=> (16*j*j+8*j+2*l*(1-p))/(4*(1+j));
+ const p=solve(.25,.5,p=>{
+    const j=Math.sqrt(p*(1-p));
+    return (1-2*p)*(16+2*(2-alpha(p,j))/j)>2*l;
+ });
+ const x=solve(1/3,2/3,x=>3-l-4*x+Math.sqrt(3*x/(1-x))*(3-4*x)>0);
+ const j=Math.sqrt(p*(1-p)),g=p+2*j,d=1-2*p,k=(g-d)/(3+4*g-d);
+ const m=k/(1-2*x+4*x*k),a=alpha(p,j);
+ const full=4*(x+Math.sqrt(3*x*(1-x)))**2-4*l*x+3*(l-a);
+ return [m,((1+3*a-l)*(1-m)+full*m)/2];
+}
+const knee=weightArc(0);
+const wcurve=[[0,Q[2]],...Array.from({length:121},(_,i)=>weightArc(i/120)),[.80,Q[4]]];
+function minimumWeight(q){
+ if(q<=Q[2])return 0;
+ if(q>=Q[4])return .5;
+ if(q<=knee[1])return (q-Q[2])*knee[0]/(knee[1]-Q[2]);
+ let a=0,b=1;
+ for(let i=0;i<47;i++){
+   const h=(a+b)/2;
+   if(weightArc(h)[1]<q)a=h;else b=h;
+ }
+ return weightArc((a+b)/2)[0];
+}
+function setTarget(q){
+ $("goal").value=(q-Q[2])/(Q[4]-Q[2]);
+}
+// Appendix X. The receiver reaches the lower information bound at least.
+// Invert it for a sufficient budget, and invert the converse for necessity.
+function occupied(q,d){
+ const v=Q[d===2?3:4];
+ if(q>v+1e-14)return null;
+ if(q>=v-1e-14)return [.75,.75];
+ if(q<=Q[1])return [0,0];
+ const t=d===2?2.6337229309939904:1+Math.sqrt(3);
+ const b=(v-11/6)*4/3,g=b-(t-8/3)**2/32;
+ const lo=Math.max(0,.75-(v-q)/g);
+ let a=lo,r=.75;
+ for(let i=0;i<53;i++){
+  const h=(a+r)/2,w=1-4*h/3;
+  if(v-.75*w*(g+(b-g)*9*w/(8+w))<q)a=h;else r=h;
+ }
+ return [lo,r];
+}
+function drawWeight(){
+ const q=Q[2]+Number($("goal").value)*(Q[4]-Q[2]),m=minimumWeight(q);
+ const pct=f=>(f*100).toFixed(2)+"%";
+ const test=v=>Math.abs(q-v)<1e-10;
+ for(const [id,n] of [["weightB",2],["weightM",3],["weightAll",4]])press(id,test(Q[n]));
+ $("weightValue").textContent=q.toFixed(6);
+ $("weightMinimum").textContent=pct(m);
+ press("weightTwo",test(2));
+ for(const d of [2,3]){
+  const range=occupied(q,d);
+  $("need"+d).textContent=range?(Math.floor(range[0]*1e6)/1e4).toFixed(4)+"%":"Out of reach";
+  $("attain"+d).textContent=range?(Math.ceil(range[1]*1e6)/1e4).toFixed(4)+"%":"—";
+ }
+ const g=$("trade"),w=Math.max(210,g.clientWidth),L=42,R=16,H=174,W=w-L-R;
+ g.setAttribute("viewBox","0 0 "+w+" 218");
+ const x=t=>L+W*t/.80,y=v=>11+H*(2.14-v)/.30;
+ let svg="";
+ for(let i=185;i<=210;i+=5){
+   const f=i/100;
+   svg+='<path d="M'+L+' '+y(f)+'H'+x(.8)+'" class="grid"/><text x="'+(L-8)+'" y="'+(y(f)+4)+'" text-anchor="end">'+f.toFixed(2)+'</text>';
+ }
+ for(let i=0;i<=80;i+=w<440?20:10){
+   svg+='<text x="'+x(i/100)+'" y="207" text-anchor="middle">'+i+'%</text>';
+ }
+ svg+='<path d="M'+L+' '+y(q)+'H'+x(m)+'V'+(11+H)+'" stroke="var(--sea)" stroke-width="1.25" fill="none" stroke-dasharray="4 3"/>';
+ svg+='<path d="M'+x(minimumWeight(Q[3]))+' '+y(Q[3])+'H'+x(.75)+'V'+(11+H)+'" fill="none" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+ svg+='<path d="'+wcurve.map(([a,b],i)=>(i?'L':'M')+x(a).toFixed(3)+' '+y(b).toFixed(3)).join("")+'" stroke="var(--sea)" stroke-width="2.55" fill="none"/>';
+ for(const [a,b,tint] of [[.75,Q[3],"hot"],[m,q,"sea"]]){
+   svg+='<circle cx="'+x(a)+'" cy="'+y(b)+'" r="5" fill="var(--'+tint+')"/>';
+ }
+ g.innerHTML=svg;
+ g.setAttribute("aria-label","The minimum weight at information "+q.toFixed(5)+" is approximately "+pct(m)+". Exactly 75 percent is required at the one-qubit optimum with a one-qubit register.");
+ g.onclick=e=>{const z=Math.max(0,Math.min(.5,.8*(e.clientX-g.getBoundingClientRect().left-L)/W));
+   let a=Q[2],b=Q[4];
+   for(let i=0;i<38;i++){const mid=(a+b)/2;if(minimumWeight(mid)<z)a=mid;else b=mid}
+   setTarget((a+b)/2);drawWeight();
+ };
+ $("weightNote").textContent=test(Q[3])?
+   "The minimum at this information is approximately "+pct(m)+". Every optimal receiver restricted to one qubit between arrivals requires exactly 75%. A three-level memory can reach full precision at lower weight.":
+   test(Q[2])?"Every effect can still be biseparable at this point. Above it, at least one effect must be genuinely tripartite entangled.":
+   q>Q[3]?"This target exceeds what one stored qubit can achieve. With unrestricted memory, the same measurement reaches the displayed guarantee over the entire visibility disk.":
+   "The bound concerns measurement effects. It gives no count of entangling gates or entangled trials. The one-qubit point above refers to a receiver at its exact optimum.";
+}
+let multi=false,unplanned=false,sharp=true,comparison=2;
+const minimax=[.3892754269581961,.36152122251508885,.3606796279550104,.3549454104220583,.3506010688954764];
+const errBench=["Adaptive singles","Fixed partitions","Biseparable effects","Qutrit minimum","Unrestricted"];
+const errReason=[
+ "The receiver can change each individual measurement after seeing the earlier outcomes. A three-outcome measurement on the second photon is essential for the optimum.",
+ "Each measurement is separable across one chosen partition. Mixing over partitions with a recorded choice gives the same minimum as one fixed partition.",
+ "Each effect may use its own mixture of partitions. Even with this freedom, one retained qubit gives smaller worst-case error.",
+ "A measured bit selects one of two encodings of the first pair. The receiver combines the retained qubit with the third arrival and reports a visibility estimate.",
+ "Storing three levels achieves the unrestricted minimum. For comparison, one stored qubit achieves 95.6% of the unrestricted Fisher information, a different criterion."
+];
+function drawMinima(){
+ const j=comparison,k=j===3?4:j,gap=100*(minimax[3]/minimax[k]-1);
+ $("riskTitle").textContent="How accurately can three photons reveal visibility?";
+ $("mMeasure").textContent="One-qubit minimum";
+ $("mKind").textContent=errBench[j];
+ $("mComparison").textContent=gap<0?"Lower error":"Higher error";
+ $("mUpper").textContent=minimax[3].toFixed(6);
+ $("mLower").textContent=minimax[k].toFixed(6);
+ $("mGain").textContent=Math.abs(gap).toFixed(2)+"%";
+ minimax.forEach((v,i)=>{
+  press("errClass"+i,i===j);
+  $("errPoint"+i).style.left=((v-.35)*2500)+"%";
+  $("errVal"+i).textContent=v.toFixed(6);
+ });
+ $("mExplanation").textContent=errReason[j];
+ $("mScope").textContent="Appendix Z · Select a row to compare with one stored qubit. The dashed line marks its minimum. Each value uses its own optimal measurement and estimate under ideal conditions.";
+}
+minimax.forEach((_,i)=>$("errClass"+i).onclick=()=>{comparison=i;drawRisk()});
+const riskTable=[[216346,220061],[161640,164700],[130640,132780],[110610,112520],[96240,97820],[85430,86970],[76965,78390],[70130,71390],[64661,65780],[59990,61040],[55780,56970],[52526,53440],[49239,50340],[46407,47600],[43941,44970],[41785,42809],[39875,40856],[38260,39081],[36546,37461],[34996,35975],[33587,34607],[32300,33344],[31120,32173],[30034,31086],[29039,30072],[28118,29124],[27262,28237],[26463,27404],[25718,26621],[25020,25883],[24365,25186],[23751,24527],[23170,23902],[22622,23309],[22105,22747],[21614,22212],[21150,21702],[20709,21216]];
+function riskPair(n,tv=0){
+ if(n===1){
+  const max=480010119/1352000000+(18001/104000000)**2/(4*83/676000);
+  return [max+1.736**2*tv,.36067962795501039];
+ }
+ if(!Number.isInteger(n)||n<2)throw RangeError("Choose a positive whole number of triples.");
+ if(n<40)return riskTable[n-2].map(x=>x/1e6);
+ const a=.8*Math.sqrt(n),d=n*(3.713838-3.072324/(a+1))+(4*a*a+4*a*a/(2*a+1)+.25)/(a+1);
+ return [.99371/(Math.sqrt(n)+.6514)**2,(a/(a+1)+2*a/(2*a+1))**2/d];
+}
+const earlyStream=[356600,217330,162340,131410,111160,96710,85820,77280,70380,64670,59880,55780];
+function streamUpper(n){
+ return n<13?earlyStream[n-1]/1e6:1.015/(Math.sqrt(n)+.777)**2;
+}
+function repeatedRisk(n,unknown=false){
+ // Outward ends of the one-triple intervals, separated from the simpler receiver.
+ if(n===1)return [unknown?streamUpper(1):.354945410422059,.360679627955010];
+ const [up,lo]=riskPair(n);
+ return [unknown?streamUpper(n):Math.min(up,streamUpper(n)),lo];
+}
+// Two identical two-wire stages. The angle offsets are relative to the first frame.
+const frameRules=[{"key":"1","cost":0.232023781214,"codes":[0,0,0,0,0,0,0,0],"angles":[2.4602425408737147]},{"key":"early","cost":0.22987136367,"codes":[0,0,0,0,1,1,1,1],"angles":[0,3.141592653589793]},{"key":"2","cost":0.229611247946,"codes":[0,0,0,1,1,1,0,1],"angles":[0.9114474232802889,3.755901540601137]},{"key":"3","cost":0.228953182592,"codes":[0,0,1,0,2,2,1,0],"angles":[5.359418745231715,1.3435377205705938,3.141592653589793]},{"key":"4","cost":0.228490365298,"codes":[0,0,1,2,3,3,1,2],"angles":[0,1.341635519867098,4.941549787312488,3.141592653589793]},{"key":"5","cost":0.228326937402,"codes":[0,0,1,2,3,4,1,2],"angles":[0,1.3412716731650853,4.941913634014501,2.727356737624479,3.555828569555106]},{"key":"6","cost":0.22832313934,"codes":[0,0,1,2,3,4,1,5],"angles":[0,1.3412769557676825,4.9681534871572905,2.727329979034664,3.5558553281449212,4.71238898038469]},{"key":"7","cost":0.228319342279,"codes":[0,0,1,2,3,4,5,6],"angles":[0,1.3150536772235881,4.968131629955998,2.727303422013634,3.5558818851659524,1.5707963267948966,4.71238898038469]}];
+let feedback=false, planId=2, firstLabel=7;
+function drawFrame(){
+ const row=frameRules[planId],group=row.codes[firstLabel],theta=row.angles[group];
+ const labels=row.codes.flatMap((c,j)=>c===group?[j]:[]);
+ const pct=100*(1-row.cost/frameRules[0].cost);
+ $("riskTitle").textContent="How much does one feedback bit buy?";
+ $("riskSub").textContent="Six photons, two triples. Select a feedback budget and a first report to set the next frame.";
+ $("mMeasure").textContent="Minimum error";
+ $("mUpper").textContent=row.cost.toFixed(7);
+ $("mKind").textContent="Error reduction";
+ $("mLower").textContent=pct.toFixed(3)+"%";
+ $("mComparison").textContent="Frame change";
+ $("mGain").textContent=(theta*180/Math.PI).toFixed(2)+"°";
+ $("fbMsg").textContent=planId===0?"Preset":"Message "+group;
+ $("fbWay").textContent=planId===0?"Every report uses the same preset angle.":(labels.length===1?"Only report "+firstLabel+" selects this angle.":"Reports "+labels.join(", ")+" select this angle.");
+ for(let i=0;i<8;i++){
+   press("fbPlan"+i,planId===i);press("fbPick"+i,firstLabel===i);
+   $("fbPick"+i).className=labels.includes(i)?"linked":"";
+ }
+ const pt=(a,r)=>[125+Math.cos(a)*r,79-Math.sin(a)*r];
+ let s='<g fill="none" stroke="var(--line)"><circle cx="125" cy="79" r="63"/><path d="M125 6V152M52 79H198" stroke-dasharray="3 3"/></g>';
+ s+='<text x="202" y="83">0°</text><text x="46" y="83" text-anchor="end">180°</text>';
+ for(let k=0;k<16;k++){
+   const [x,y]=pt(k*Math.PI/8,63),[a,b]=pt(k*Math.PI/8,59);
+   s+='<path stroke="var(--line)" d="M'+a+' '+b+'L'+x+' '+y+'"/>';
+ }
+ for(let a of row.angles){
+   const [x,y]=pt(a,63);
+   if(a!==theta)s+='<path stroke="var(--sub)" opacity=".42" d="M125 79L'+x+' '+y+'"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="var(--sub)"/>';
+ }
+ const [x,y]=pt(theta,63),[a,b]=pt(theta,50);
+ if(Math.abs(Math.sin(theta))>.001){
+   const [tx,ty]=pt(theta,34);
+   s+='<path d="M159 79 A34 34 0 '+(theta>Math.PI?1:0)+' 0 '+tx+' '+ty+'" fill="none" stroke="var(--sea)" stroke-width="1.5" opacity=".8"/>';
+ }
+ const nx=Math.sin(theta)*5,ny=Math.cos(theta)*5;
+ s+='<path d="M125 79 L'+x+' '+y+'" stroke="var(--sea)" stroke-width="3"/><g fill="var(--sea)"><circle cx="125" cy="79" r="3.5"/><path d="M'+x+' '+y+' L'+(a+nx)+' '+(b+ny)+' L'+(a-nx)+' '+(b-ny)+'Z"/></g>';
+ $("fbDial").innerHTML=s;
+ $("fbDial").setAttribute("aria-label","Second frame turns "+$("mGain").textContent+" counterclockwise from the first. "+$("fbWay").textContent);
+ $("mExplanation").textContent=planId===0?"With no feedback the second frame is chosen before the first measurement. Even a random schedule shared by both triples cannot beat this minimum.":planId===1?"The intermediate bit is ready after two photons. Use the same angle on zero and turn by 180° on one. No need to wait for the third photon.":planId===2?"Waiting for the third photon changes which reports share the bit. One group turns the frame by 52.22° and the other by 215.20°.":planId===7?"Seven messages reach the optimum with full feedback. Reports 0 and 1 choose the same next angle but still give different estimates.":"Each group of reports selects a distinct setting for the next triple. The estimator keeps every report, including those that select the same setting.";
+ $("mScope").textContent="Theorem 31 · Worst-case mean squared error for the specified two-wire circuits. Reduction is relative to no feedback. Only classical messages cross the reset between triples.";
+}
+for(let j=0;j<8;j++){
+ $("fbPlan"+j).onclick=()=>{planId=j;drawRisk()};
+ $("fbPick"+j).onclick=()=>{firstLabel=j;drawRisk()};
+}
+function drawRisk(){
+ press("frames",feedback);$("feedbackBody").hidden=!feedback;
+ if(feedback){
+  for(const id of ["sharp","solo","many","unplanned"])press(id,false);
+  for(const id of ["sharpRows","mLegend","mseLines","variationInput","repeatInput"])$(id).hidden=true;
+  drawFrame();return;
+ }
+ $("riskSub").textContent="Compare worst-case mean squared error over the visibility disk. Lower is better.";
+ press("sharp",sharp);press("solo",!sharp&&!multi);press("many",multi&&!unplanned);press("unplanned",multi&&unplanned);
+ $("sharpRows").hidden=!sharp;
+ $("mLegend").hidden=$("mseLines").hidden=sharp;
+ $("variationInput").hidden=sharp||multi;$("repeatInput").hidden=!multi;
+ if(sharp){drawMinima();return}
+ $("mMeasure").textContent=unplanned?"Common policy upper bound":"One-qubit upper bound";
+ $("mComparison").textContent="Guaranteed reduction";
+ $("riskTitle").textContent=unplanned?"What if the exposure length is unknown?":multi?"What does repeating the experiment buy?":"How much error can the simpler receiver tolerate?";
+ $("mSeries").innerHTML="<i></i>"+(multi?"Guaranteed error reduction":"One qubit");
+ $("mEffect").hidden=multi;
+ $("mFree").innerHTML='<i class="dash"></i>'+(unplanned?"Limit of the bound · 5.76%":multi?"Limiting reduction · 8.20%":"Unrestricted");
+ const TV=Number($("variation").value)/100000,N=multi?Math.max(1,Math.round(10**Number($("repeat").value))):1;
+ const [up,lo]=multi?repeatedRisk(N,unplanned):riskPair(N,TV),gain=100*(1-up/lo);
+ const pc=v=>v.toFixed(3)+"%";
+ $("variationText").textContent=pc(TV*100);
+ $("repeatText").textContent=fmt(N,0);
+ const tab=multi&&N>1&&N<40&&Number.isInteger(up*1e6)&&Number.isInteger(lo*1e6),digits=multi&&!tab?8:6,scale=10**digits;
+ $("mUpper").textContent=(tab?up:Math.ceil(up*scale+1e-8)/scale).toFixed(digits);
+ $("mLower").textContent=(tab?lo:Math.floor(lo*scale-1e-8)/scale).toFixed(digits);
+ $("mKind").textContent="Biseparable lower bound";
+ $("mGain").textContent=gain>0?(Math.floor(gain*1000)/1000).toFixed(3)+"%":"Unresolved";
+ const el=$("msePlot"),w=Math.max(210,el.clientWidth),L=49,R=w-21,W=R-L,Y=163;
+ el.setAttribute("viewBox","0 0 "+w+" 214");
+ el.setAttribute("aria-label",multi?"Guaranteed percentage reduction in worst-case squared error versus number of triples":"Worst-case squared error versus total variation allowance");
+ const xmin=0,pos=multi?(Math.log10(N)-xmin)/(4-xmin):TV/.003;
+ const X=t=>L+t*W;
+ const y=z=>multi?Y-(Y-12)*z/9:Y-(Y-10)*(z-.349)/.016;
+ let out="";
+ for(const level of multi?[0,2,4,6,8]:[.35,.355,.36,.365]){
+  out+='<path d="M'+L+' '+y(level)+'H'+R+'" class="grid"/><text x="'+(L-8)+'" y="'+(y(level)+4)+'" text-anchor="end">'+(multi?level+"%":level.toFixed(3))+'</text>';
+ }
+ for(const i of (multi?(w<445?[1,10,100,1000,10000]:[1,3,10,40,100,300,1000,3000,10000]):(w<445?[0,100,200,300]:[0,50,100,150,200,250,300]))){
+  const t=multi?(Math.log10(i)-xmin)/(4-xmin):i/300;
+  out+='<text x="'+X(t)+'" y="184" text-anchor="middle">'+(multi?fmt(i,0):(i/1000).toFixed(2)+"%")+'</text>';
+ }
+ out+='<text x="'+((L+R)/2)+'" y="208" text-anchor="middle">'+(multi?'Number of triples · log scale':'Total variation allowance')+'</text>';
+ out+='<path d="M'+X(pos)+' 8V'+Y+'" stroke="var(--sub)" stroke-dasharray="3 3"/>';
+ if(multi){
+   const ratio=n=>{const [u,l]=repeatedRisk(n,unplanned);return 100*(1-u/l)};
+   const xy=n=>X((Math.log10(n)-xmin)/(4-xmin))+" "+y(ratio(n));
+   const lim=unplanned?100*(1-1.015*1.856919/2):100*(1-Q[2]/Q[3]);
+   out+='<path d="M'+L+' '+y(lim)+'H'+R+'" stroke="var(--txt)" stroke-width="1.4" stroke-dasharray="5 4"/>';
+   const floor=y(unplanned?1:ratio(1));
+   out+='<path d="M'+L+' '+floor+'H'+R+'" stroke="var(--hot)" stroke-width="1.25" stroke-dasharray="2 3"/>';
+   let line="M"+xy(40);
+   for(let i=1;i<=200;i++)line+=" L"+xy(Math.round(40*(10000/40)**(i/200)));
+   out+='<path d="'+line+'" stroke="var(--sea)" stroke-width="2.5" fill="none"/>';
+   for(let n=1;n<40;n++)out+='<circle cx="'+X((Math.log10(n)-xmin)/(4-xmin))+'" cy="'+y(ratio(n))+'" r="'+(n===1&&!unplanned?3.5:(w<445?1.6:2.1))+'" fill="'+(n===1&&!unplanned?'var(--hot)':'var(--sea)')+'"/>';
+   out+='<circle cx="'+X(pos)+'" cy="'+y(gain)+'" r="4.3" stroke="var(--txt)" stroke-width="1.2" fill="var(--sea)"/>';
+ }else{
+   out+='<path d="M'+L+' '+y(.3506010688954764)+'H'+R+'" stroke="var(--txt)" stroke-width="1.6" stroke-dasharray="5 4"/>';
+   for(let k=0;k<2;k++){
+     let d="",color=k?"var(--hot)":"var(--sea)";
+     for(let i=0;i<=200;i++)d+=(i?" L":"M")+X(i/200)+" "+y(riskPair(1,.003*i/200)[k]);
+     out+='<path d="'+d+'" stroke="'+color+'" stroke-width="2.5" fill="none"/>';
+     out+='<circle cx="'+X(pos)+'" cy="'+y(k?lo:up)+'" r="4.3" stroke="var(--txt)" fill="'+color+'"/>';
+   }
+ }
+ el.innerHTML=out;
+ el.onclick=e=>{
+   const t=Math.max(0,Math.min(1,(e.clientX-el.getBoundingClientRect().left-L)/W));
+   if(multi)$("repeat").value=xmin+(4-xmin)*t;else $("variation").value=Math.round(300*t);
+   drawRisk();
+ };
+ $("mExplanation").textContent=unplanned?
+ "Even if only the competing receiver knows the count, the same one-qubit policy saves over 1% at every count. The first two reports select one measurement for the rest of the exposure. The dotted line marks 1%.":
+ multi?
+ (N===1?"One triple gives the smallest relative reduction, 1.58984% rounded. Every larger count saves more than 1.59%. The dotted line marks this exact one-triple benchmark.":"At "+fmt(3*N,0)+" photons, one qubit reduces worst-case error by at least "+$("mGain").textContent+" relative to the best receiver with biseparable effects. The dotted line marks the minimum at one triple. Dips reflect changes in the proof and estimator."):
+ gain>0?"The one-qubit design beats the best measurement with biseparable effects. With unrestricted storage the minimum is 0.350601. Three memory levels suffice to reach it.":
+ "At this allowance the error bound no longer proves an advantage. The crossing marks where the sufficient guarantee ends.";
+ $("mScope").textContent=unplanned?
+ "Appendix Y · The exposure ends independently of the reports. Stopping based on outcomes is outside this guarantee. The bounds change formula at 13 and 16 triples.":
+ multi?"Appendix Y · Both receivers reset quantum memory after each triple. The graph takes the stronger of the planned and common policy guarantees. Points cover 1–39 triples.":
+ "Appendix Z · The simpler seven-gate receiver uses one triple. The allowance bounds total variation of the complete report law at every visibility. It does not specify a gate error rate.";
+}
+function choose(n){
+ view=n;
+ ["exposure","readouts","bench","switch","storage","weight","accuracy"].forEach((id,j)=>{$(id).hidden=n!==j;press("view"+j,n===j)});
+ [drawExposure,drawReadouts,drawLab,drawWires,drawWait,drawWeight,drawRisk][n]();
+}
+function reset(){
+ feedback=false;planId=2;firstLabel=7;
+ multi=false;unplanned=false;sharp=true;comparison=2;$("variation").value=0;$("repeat").value=2;
+ setTarget(Q[3]);
+ $("ratio").value=5;$("epsilon").value=-3;$("bins").value=6;$("flux").value=-3;$("rad").value=.25;$("angle").value=0;
+ $("bit").value=.8;small=false;selected=3;cap=1;per=early=false;choose(view);
+}
+$("rows").innerHTML=names.map((n,j)=>'<button class="row" id="class'+j+'" data-k="'+j+'"><span id="label'+j+'">'+n+'</span><span class="rail" aria-hidden="true"><i id="ink'+j+'"></i></span><span id="val'+j+'"></span></button>').join("");
+for(let j=0;j<5;j++)$("class"+j).onclick=()=>{selected=j;drawExposure()};
+for(let j=0;j<7;j++)$("view"+j).onclick=()=>choose(j);
+for(let j=0;j<4;j++)$("cap"+j).onclick=()=>{cap=j;drawLab()};
+$("sharp").onclick=()=>{feedback=false;sharp=true;multi=false;unplanned=false;drawRisk()};
+$("solo").onclick=()=>{feedback=false;sharp=false;multi=false;unplanned=false;drawRisk()};
+$("many").onclick=()=>{feedback=false;sharp=false;multi=true;unplanned=false;drawRisk()};
+$("unplanned").onclick=()=>{feedback=false;sharp=false;multi=true;unplanned=true;drawRisk()};
+$("frames").onclick=()=>{feedback=true;drawRisk()};
+$("variation").oninput=$("repeat").oninput=drawRisk;
+$("goal").oninput=drawWeight;
+$("weightTwo").onclick=()=>{setTarget(2);drawWeight()};
+for(const [id,n] of [["weightB",2],["weightM",3],["weightAll",4]])$(id).onclick=()=>{setTarget(Q[n]);drawWeight()};
+$("clear").onclick=reset;
+$("larger").onclick=()=>{if(small)cap=1;small=false;drawLab()};
+$("smaller").onclick=()=>{if(!small)cap=1;small=true;drawLab()};
+$("bit").oninput=drawWires;
+$("ratio").oninput=$("epsilon").oninput=drawWait;
+$("total").onclick=()=>{if(early)selected=3;per=early=false;drawExposure()};
+$("early").onclick=()=>{if(!early)selected=2;per=false;early=true;drawExposure()};
+$("single").onclick=()=>{if(early)selected=3;per=true;early=false;drawExposure()};
+$("bins").oninput=$("flux").oninput=drawExposure;
+$("angle").oninput=$("rad").oninput=drawReadouts;
+window.addEventListener("resize",()=>{if(view===1)drawReadouts();if(view===3)drawWires();if(view===4)drawWait();if(view===5)drawWeight();if(view===6)drawRisk()});
+reset();
+</script></body></html>

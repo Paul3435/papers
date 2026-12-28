@@ -10,12 +10,13 @@
 <meta property="og:title" content="Papers · Paul Michel Börjesson Sesma">
 <meta property="og:description" content="Preprints, full texts and citations from Paul Michel Börjesson Sesma.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://paul3435.github.io/papers/qubit-erasure/preview.png">
-<meta property="og:image:alt" content="Sharp blocklength thresholds for excitation and stabilizer codes under qubit erasure">
+<meta property="og:image" content="https://paul3435.github.io/papers/three-arrivals/preview.png">
+<meta property="og:image:alt" content="One qubit between three arrivals. Optimal sequential measurements of optical visibility">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/style.css">
+<link rel="stylesheet" href="./assets/arrivals.css">
 <script defer src="./assets/site.js"></script>
 </head>
 <body>
@@ -28,6 +29,79 @@
   </nav>
 </header>
 <main><h1 class="sr">Papers</h1><article>
+<section class="spread illustrated">
+  <div class="text">
+    <div class="kicker">Quantum metrology <span>/</span> Preprint v1</div>
+    <h2><a href="three-arrivals/">One qubit between three arrivals<span class="sr">. </span><span class="subtitle">Optimal sequential measurements of optical visibility</span></a></h2>
+
+    <p class="meta"><time datetime="2026-12-29">29 December 2026</time> · Author’s archive · 198 pages</p>
+    <p class="lead">Three photons arrive one at a time. How well can a receiver estimate the contrast and phase of their interference fringes? With ideal storage, keeping one qubit and a classical record preserves 95.6% of the best guaranteed Fisher information. A three-level memory reaches the full limit.</p>
+    <div class="actions">
+      <a class="primary" href="three-arrivals/three-arrivals-v1.pdf">Read PDF <span aria-hidden="true">↗</span></a>
+      <a href="three-arrivals/#abstract">Abstract <span aria-hidden="true">→</span></a>
+      <a href="three-arrivals/#verification">Code, data &amp; circuits</a>
+      <a href="three-arrivals/#citation">Cite</a>
+    </div>
+  </div>
+
+  <figure class="arrivals" aria-label="Optimal performance for three accepted photons with ideal storage">
+    <fieldset>
+      <legend class="sr">Choose the quantity to optimize</legend>
+      <input class="sr" id="information" type="radio" name="metric" checked>
+      <label for="information">Information</label>
+      <input class="sr" id="estimation" type="radio" name="metric">
+      <label for="estimation">Estimation error</label>
+
+    <div class="measure info">
+      <p>Guaranteed Fisher information · Higher is better</p>
+      <ol>
+        <li class="reading"><span>Individual readouts</span><b>1.500000</b>
+          <span class="scale" aria-hidden="true"><i style="left:7.1429%"></i></span>
+        </li>
+        <li class="reading"><span>Fixed partitions</span><b>1.833333</b>
+          <span class="scale" aria-hidden="true"><i style="left:54.7619%"></i></span>
+        </li>
+        <li class="reading"><span>Biseparable effects</span><b>1.856919</b>
+          <span class="scale" aria-hidden="true"><i style="left:58.1313%"></i></span>
+        </li>
+        <li class="reading focus-row"><span>One stored qubit</span><b>2.022707</b>
+          <span class="scale" aria-hidden="true"><i style="left:81.8153%"></i></span>
+        </li>
+        <li class="reading"><span>Three levels</span><b>2.116025</b>
+          <span class="scale" aria-hidden="true"><i style="left:95.1465%"></i></span>
+        </li>
+      </ol>
+      <div class="endpoints" aria-hidden="true"><span>1.45</span><span>2.15</span></div>
+      <p class="note">One qubit gives 10.3% more information than finishing a pair and measuring the third signal separately.</p>
+    </div>
+    <div class="measure risk">
+      <p>Worst-case mean squared error · Lower is better</p>
+      <ol>
+        <li class="reading"><span>Individual readouts</span><b>0.389275</b>
+          <span class="scale" aria-hidden="true"><i style="left:98.1886%"></i></span>
+        </li>
+        <li class="reading"><span>Fixed partitions</span><b>0.361521</b>
+          <span class="scale" aria-hidden="true"><i style="left:28.8031%"></i></span>
+        </li>
+        <li class="reading"><span>Biseparable effects</span><b>0.360680</b>
+          <span class="scale" aria-hidden="true"><i style="left:26.6991%"></i></span>
+        </li>
+        <li class="reading focus-row"><span>One stored qubit</span><b>0.354945</b>
+          <span class="scale" aria-hidden="true"><i style="left:12.3635%"></i></span>
+        </li>
+        <li class="reading"><span>Three levels</span><b>0.350601</b>
+          <span class="scale" aria-hidden="true"><i style="left:1.5027%"></i></span>
+        </li>
+      </ol>
+      <div class="endpoints" aria-hidden="true"><span>0.35</span><span>0.39</span></div>
+      <p class="note">Optimizing the estimate for one triple cuts error by 8.82% with one qubit compared with individual readouts.</p>
+    </div>
+    </fieldset>
+  </figure>
+</section>
+<section class="row credits"><h2>Contributions</h2><div>
+  <p>Paul Michel Börjesson Sesma initiated the research. OpenAI Codex derived the mathematical results, searched the literature, prepared the manuscript, figures and code, and ran the checks.</p><p>Gemini 4 Neon critiqued parts of earlier drafts. This preprint has had AI review only. There has been no human peer review or laboratory validation.</p>
+</div></section></article><article>
 <section class="spread illustrated">
   <div class="text">
     <div class="kicker">Quantum information <span>/</span> Preprint v1</div>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One qubit between three arrivals. Optimal sequential measurements of optical visibility</title>
+<meta name="description" content="Three photons arrive one at a time. How well can a receiver estimate the contrast and phase of their interference fringes? With ideal storage, keeping one qubit and a classical record preserves 95.6% of the best guaranteed Fisher information. A three-level memory reaches the full limit.">
+<link rel="canonical" href="https://paul3435.github.io/papers/three-arrivals/">
+<meta property="og:url" content="https://paul3435.github.io/papers/three-arrivals/">
+<meta property="og:title" content="One qubit between three arrivals. Optimal sequential measurements of optical visibility">
+<meta property="og:description" content="Three photons arrive one at a time. How well can a receiver estimate the contrast and phase of their interference fringes? With ideal storage, keeping one qubit and a classical record preserves 95.6% of the best guaranteed Fisher information. A three-level memory reaches the full limit.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://paul3435.github.io/papers/three-arrivals/preview.png">
+<meta property="og:image:alt" content="One qubit between three arrivals. Optimal sequential measurements of optical visibility">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="One qubit between three arrivals. Optimal sequential measurements of optical visibility">
+<meta name="citation_author" content="Paul Michel Börjesson Sesma">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://paul3435.github.io/papers/three-arrivals/three-arrivals-v1.pdf">
+<meta name="citation_abstract_html_url" content="https://paul3435.github.io/papers/three-arrivals/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/arrivals.css">
+<script defer src="../assets/site.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img width="39" height="39" src="../assets/mark.svg" alt="">Paul Michel Börjesson Sesma</a>
+  <nav aria-label="Research">
+    <a class="home" href="../">Papers</a>
+    <a href="../papers.bib" download>Bibliography <span aria-hidden="true">↓</span></a>
+    <a href="https://github.com/Paul3435/papers">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main><article>
+<section class="spread illustrated">
+  <div class="text">
+    <div class="kicker">Quantum metrology <span>/</span> Preprint v1</div>
+    <h1>One qubit between three arrivals<span class="sr">. </span><span class="subtitle">Optimal sequential measurements of optical visibility</span></h1>
+    <p class="author">Paul Michel Börjesson Sesma</p>
+    <p class="meta"><time datetime="2026-12-29">29 December 2026</time> · Author’s archive · 198 pages</p>
+    <p class="lead">Three photons arrive one at a time. How well can a receiver estimate the contrast and phase of their interference fringes? With ideal storage, keeping one qubit and a classical record preserves 95.6% of the best guaranteed Fisher information. A three-level memory reaches the full limit.</p>
+    <div class="actions">
+      <a class="primary" href="./three-arrivals-v1.pdf">Read PDF <span aria-hidden="true">↗</span></a>
+      <a href="three-arrivals-v1-short.pdf">Four-page proof</a>
+      <a href="./#verification">Code, data &amp; circuits</a>
+      <a href="./#citation">Cite</a>
+    </div>
+  </div>
+
+  <figure class="arrivals" aria-label="Optimal performance for three accepted photons with ideal storage">
+    <fieldset>
+      <legend class="sr">Choose the quantity to optimize</legend>
+      <input class="sr" id="information" type="radio" name="metric" checked>
+      <label for="information">Information</label>
+      <input class="sr" id="estimation" type="radio" name="metric">
+      <label for="estimation">Estimation error</label>
+
+    <div class="measure info">
+      <p>Guaranteed Fisher information · Higher is better</p>
+      <ol>
+        <li class="reading"><span>Individual readouts</span><b>1.500000</b>
+          <span class="scale" aria-hidden="true"><i style="left:7.1429%"></i></span>
+        </li>
+        <li class="reading"><span>Fixed partitions</span><b>1.833333</b>
+          <span class="scale" aria-hidden="true"><i style="left:54.7619%"></i></span>
+        </li>
+        <li class="reading"><span>Biseparable effects</span><b>1.856919</b>
+          <span class="scale" aria-hidden="true"><i style="left:58.1313%"></i></span>
+        </li>
+        <li class="reading focus-row"><span>One stored qubit</span><b>2.022707</b>
+          <span class="scale" aria-hidden="true"><i style="left:81.8153%"></i></span>
+        </li>
+        <li class="reading"><span>Three levels</span><b>2.116025</b>
+          <span class="scale" aria-hidden="true"><i style="left:95.1465%"></i></span>
+        </li>
+      </ol>
+      <div class="endpoints" aria-hidden="true"><span>1.45</span><span>2.15</span></div>
+      <p class="note">One qubit gives 10.3% more information than finishing a pair and measuring the third signal separately.</p>
+    </div>
+    <div class="measure risk">
+      <p>Worst-case mean squared error · Lower is better</p>
+      <ol>
+        <li class="reading"><span>Individual readouts</span><b>0.389275</b>
+          <span class="scale" aria-hidden="true"><i style="left:98.1886%"></i></span>
+        </li>
+        <li class="reading"><span>Fixed partitions</span><b>0.361521</b>
+          <span class="scale" aria-hidden="true"><i style="left:28.8031%"></i></span>
+        </li>
+        <li class="reading"><span>Biseparable effects</span><b>0.360680</b>
+          <span class="scale" aria-hidden="true"><i style="left:26.6991%"></i></span>
+        </li>
+        <li class="reading focus-row"><span>One stored qubit</span><b>0.354945</b>
+          <span class="scale" aria-hidden="true"><i style="left:12.3635%"></i></span>
+        </li>
+        <li class="reading"><span>Three levels</span><b>0.350601</b>
+          <span class="scale" aria-hidden="true"><i style="left:1.5027%"></i></span>
+        </li>
+      </ol>
+      <div class="endpoints" aria-hidden="true"><span>0.35</span><span>0.39</span></div>
+      <p class="note">Optimizing the estimate for one triple cuts error by 8.82% with one qubit compared with individual readouts.</p>
+    </div>
+    </fieldset>
+  </figure>
+</section>
+<section class="row" id="abstract"><h2>Abstract</h2><div class="abstract"><p>How much precision can a receiver recover from three photons arriving one at a time if it can store one qubit? For three independent path qubits with common visibility, we maximize the worst directional Fisher information over the open visibility disk. A partial measurement of the first pair leaves one qubit for the third arrival. It achieves 2.022707 per triple, compared with 1.856919 for biseparable effects and 2.116025 for unrestricted memory. With one qubit, attaining the optimum requires 15 final reports at zero visibility and 19 for the disk guarantee. Both counts are sharp.</p><p>One-triple minimax squared error is 0.354945 with one qubit and 0.360680 with biseparable effects. Maximizing information with one qubit raises its error above 0.36224. With measurements optimized for squared error, classical feedback and quantum resets between triples, the one-qubit saving is smallest at one triple (1.58984%) and tends to 8.20%. We give one policy that saves over 1% at every externally chosen count without knowing it in advance. For thermal light with ideal path-preserving photon counts and a mean of at most 0.01 photons per bin, the saving exceeds 1% from 250 expected photons even if only the competing receiver knows the brightness. We give storage lifetime bounds and a blinded test for genuine tripartite entanglement in the measurement effects.</p></div></section>
+<section class="row"><h2>Reading guide</h2><div>
+  <p><strong>Why keep a qubit?</strong> When the second photon arrives, the receiver makes a partial measurement. It keeps both a classical result and a qubit to measure with the third photon. <a class="inline" href="three-arrivals-v1.pdf#page=4">See the receiver on page 4 ↗</a></p>
+  <p><strong>Which measurement should we use?</strong> The design most sensitive to small changes in visibility can give a worse estimate from a single triple. One simpler measurement comes within 0.6% of both one-qubit optima. <a class="inline" href="three-arrivals-v1.pdf#page=193">See the calculation on page 193 ↗</a></p>
+  <p>The main text covers pages 1–11. The <a class="inline" href="three-arrivals-v1.pdf#page=12">guide on page 12 ↗</a> links each result to its proof.</p>
+  <div class="tools"><a href="three-arrivals-v1-explore.html">Explore seven comparisons ↗</a><a href="three-arrivals-v1-decoder.html">Try the 24-report decoder ↗</a></div>
+</div></section>
+<section class="row" id="verification"><h2>Verification</h2><div>
+  <p>The ZIP contains the paper and its LaTeX source, the verification scripts, certificate data, 20 OpenQASM programs and two offline calculators. All test inputs are mathematical certificates or simulated examples.</p>
+  <div class="tools"><a href="three-arrivals-v1-verification.zip" download>Download the ZIP (23.1 MB) ↓</a><a href="three-arrivals-v1-short.pdf">Four-page proof ↗</a></div>
+  <p>For a first check, extract the ZIP, open its top-level folder and run the command below with Python 3.11. It verifies the four-page proof using the standard library. The README explains how to reproduce the remaining checks.</p>
+  <pre><code>python -B -S checks/short_proof.py</code></pre>
+  <details><summary>SHA-256 checksums</summary>
+    <dl><dt>Full paper</dt><dd>bb6b23a957f36a3c34afa7728c585a3c20ce8ab5e29826f2f83a16037e276254</dd>
+    <dt>Four-page proof</dt><dd>b7eb7d5dea20625c8ac6cc98f06a2b0c9a1f95141d5d88e6a2d5279d4ac2a82e</dd>
+    <dt>Verification ZIP</dt><dd>80a07584c69913d435d559b2c8b9f175103dd0e0302a663d8afa760df9c2b322</dd></dl>
+  </details>
+</div></section>
+<section class="row credits"><h2>Contributions</h2><div>
+  <p>Paul Michel Börjesson Sesma initiated the research. OpenAI Codex derived the mathematical results, searched the literature, prepared the manuscript, figures and code, and ran the checks.</p><p>Gemini 4 Neon critiqued parts of earlier drafts. This preprint has had AI review only. There has been no human peer review or laboratory validation.</p>
+</div></section>
+<section class="row" id="citation"><h2>Citation</h2><div>
+  <p>Paul Michel Börjesson Sesma (2026). <em>One qubit between three arrivals. Optimal sequential measurements of optical visibility</em>. Author’s archive, v1.</p>
+  <div class="tools"><button id="copy" hidden>Copy BibTeX</button><a href="three-arrivals-v1.bib" download>Download .bib ↓</a><span role="status" id="feedback"></span></div>
+  <pre><code>@misc{BorjessonSesma2026ThreeArrivals,
+  author = {B{\&quot;o}rjesson Sesma, Paul Michel},
+  title = {{One qubit between three arrivals. Optimal sequential measurements of optical visibility}},
+  year = {2026},
+  month = dec,
+  date = {2026-12-29},
+  version = {1},
+  howpublished = {Author&#x27;s preprint archive, version 1},
+  url = {https://paul3435.github.io/papers/three-arrivals/},
+  note = {Project initiation by Paul Michel B{\&quot;o}rjesson Sesma. {OpenAI Codex} developed the mathematics, searched the literature, prepared the manuscript, figures and code, and ran the checks. {Gemini 4 Neon} critiqued parts of earlier drafts. {AI} review only. No human peer review or laboratory validation.}
+}</code></pre>
+</div></section></article></main>
+<footer><span>Paul Michel Börjesson Sesma</span><a href="https://github.com/Paul3435/papers/issues/new">Suggest a correction <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
